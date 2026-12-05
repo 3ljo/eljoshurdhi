@@ -1,58 +1,65 @@
-import { brand } from './siteConfig'
+import { brand, web3formsKey } from './siteConfig'
 
 // ---------------------------------------------------------------------------
-// Lead form submission — single swap-in point.
+// Lead form delivery.
 //
-// Current behaviour: opens the visitor's email client, pre-addressed and
-// pre-filled to brand.leadEmail. It works with zero setup, but it is an
-// interim measure — the visitor still has to hit "send" in their own mail
-// app. Every field below is still captured and validated in <Contact />;
-// only the delivery step is a placeholder.
-//
-// To upgrade later: replace the body of `submitLead` with a `fetch()` call
-// to Formspree / EmailJS / a Resend-backed API route, and stop calling
-// `window.location.href`. Nothing else in the app needs to change.
+// With a Web3Forms access key (VITE_WEB3FORMS_KEY), the form posts straight
+// to your inbox and the visitor stays on the page. Without one, it falls back
+// to opening the visitor's email app, pre-filled, addressed to brand.email.
 // ---------------------------------------------------------------------------
 
 export function validateLead(fields) {
   const errors = {}
-
   if (!fields.name?.trim()) errors.name = 'Enter your name.'
-
   if (!fields.email?.trim()) {
     errors.email = 'Enter your email.'
   } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email.trim())) {
     errors.email = 'Enter a valid email address.'
   }
-
-  if (!fields.projectType) errors.projectType = 'Pick what you need.'
-  if (!fields.budget) errors.budget = 'Pick a budget.'
-
-  if (!fields.message?.trim()) {
-    errors.message = 'Tell me a bit about your business.'
-  } else if (fields.message.trim().length < 10) {
-    errors.message = 'A few more details would help — one or two sentences is plenty.'
-  }
-
+  if (!fields.business) errors.business = 'Pick your type of business.'
+  if (!fields.message?.trim()) errors.message = 'Tell us a little about your business.'
   return errors
 }
 
-export async function submitLead(fields, { projectTypeLabel, budgetLabel } = {}) {
-  const subject = `New project inquiry from ${fields.name}`
-  const body = [
+function summary(fields, packageLabel) {
+  return [
     `Name: ${fields.name}`,
     `Email: ${fields.email}`,
-    `Project type: ${projectTypeLabel ?? fields.projectType}`,
-    `Budget range: ${budgetLabel ?? fields.budget}`,
+    `Phone: ${fields.phone || '-'}`,
+    `Business: ${fields.business}`,
+    `Package: ${packageLabel || '-'}`,
     '',
     fields.message,
   ].join('\n')
+}
 
-  const href = `mailto:${brand.leadEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-  window.location.href = href
+// Resolves to 'sent' (delivered), 'handed-off' (email app opened) or throws.
+export async function submitLead(fields, { packageLabel } = {}) {
+  const subject = `New call request from ${fields.name} (${fields.business})`
 
-  // Simulated latency so the UI can show a real "sending" state even though
-  // the mail client opens near-instantly.
-  await new Promise(resolve => setTimeout(resolve, 500))
-  return { ok: true }
+  if (!web3formsKey) {
+    window.location.href = `mailto:${brand.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summary(fields, packageLabel))}`
+    return 'handed-off'
+  }
+
+  const response = await fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({
+      access_key: web3formsKey,
+      subject,
+      from_name: 'Website contact form',
+      replyto: fields.email,
+      name: fields.name,
+      email: fields.email,
+      phone: fields.phone,
+      business: fields.business,
+      package: packageLabel,
+      message: fields.message,
+      botcheck: fields.botcheck,
+    }),
+  })
+  const result = await response.json().catch(() => ({}))
+  if (!response.ok || !result.success) throw new Error(result.message || 'The form could not be sent.')
+  return 'sent'
 }

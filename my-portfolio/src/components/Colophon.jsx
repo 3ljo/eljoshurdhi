@@ -1,11 +1,8 @@
-import { Link } from 'react-router-dom'
-import { brand, navLinks } from '../lib/siteConfig'
+import { brand, navLinks, socials } from '../lib/siteConfig'
 import { BrandIcon, Icon } from './Icons'
 
-// The colophon: who made the issue, how to reach him, where everything is.
 export default function Colophon() {
-  const year = new Date().getFullYear()
-  const sections = [{ label: 'Cover', href: '/' }, ...navLinks, { label: 'Contact', href: '/contact' }]
+  const sections = [...navLinks, { label: 'Contact', href: '/#contact' }]
 
   return (
     <footer className="colophon on-ink">
@@ -16,16 +13,16 @@ export default function Colophon() {
               Eljo
             </p>
             <p style={{ marginTop: '1.25rem', maxWidth: '34ch', fontWeight: 700, color: 'var(--on-ink-2)' }}>
-              {brand.name}, {brand.location}. Websites built to bring small businesses more customers.
+              {brand.name}. A small digital marketing studio in {brand.location}, bringing US local businesses more bookings, calls and customers.
             </p>
           </div>
           <div>
-            <h2>Direct line</h2>
+            <h2>Contact</h2>
             <ul>
               <li>
-                <a href={`mailto:${brand.directEmail}`}>
+                <a href={`mailto:${brand.email}`}>
                   <Icon name="mail" />
-                  {brand.directEmail}
+                  {brand.email}
                 </a>
               </li>
               <li>
@@ -36,45 +33,44 @@ export default function Colophon() {
               </li>
             </ul>
           </div>
-          <div>
-            <h2>Elsewhere</h2>
-            <ul>
-              <li>
-                <a href={brand.linkedin} target="_blank" rel="noopener noreferrer">
-                  <BrandIcon name="linkedin" />
-                  LinkedIn
-                </a>
-              </li>
-              <li>
-                <a href={brand.github} target="_blank" rel="noopener noreferrer">
-                  <BrandIcon name="github" />
-                  GitHub
-                </a>
-              </li>
-              <li>
-                <a href="/eljo-shurdhi-cv.pdf" download>
-                  <Icon name="download" />
-                  CV (PDF)
-                </a>
-              </li>
-            </ul>
-          </div>
+          {(socials.instagram || socials.linkedin) && (
+            <div>
+              <h2>Follow</h2>
+              <ul>
+                {socials.instagram && (
+                  <li>
+                    <a href={socials.instagram} target="_blank" rel="noopener noreferrer">
+                      <BrandIcon name="instagram" />
+                      Instagram
+                    </a>
+                  </li>
+                )}
+                {socials.linkedin && (
+                  <li>
+                    <a href={socials.linkedin} target="_blank" rel="noopener noreferrer">
+                      <BrandIcon name="linkedin" />
+                      LinkedIn
+                    </a>
+                  </li>
+                )}
+              </ul>
+            </div>
+          )}
           <nav aria-label="Footer">
-            <h2>In this issue</h2>
+            <h2>On this page</h2>
             <ul>
               {sections.map(link => (
                 <li key={link.href}>
-                  <Link to={link.href}>{link.label}</Link>
+                  <a href={link.href}>{link.label}</a>
                 </li>
               ))}
             </ul>
           </nav>
         </div>
         <div className="colophon__base">
-          <span>
-            © {year} {brand.name} · {brand.location}
+          <span suppressHydrationWarning>
+            © {new Date().getFullYear()} {brand.name} · {brand.location}
           </span>
-          <span>Made in Tirana.</span>
         </div>
       </div>
     </footer>

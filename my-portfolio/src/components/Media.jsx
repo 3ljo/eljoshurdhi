@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { images, largest, srcSet } from '../lib/media'
 import { Icon } from './Icons'
 
@@ -24,8 +24,8 @@ export function Picture({ name, sizes, alt, fallback, eager = false, className, 
   )
 }
 
+const noSubscribe = () => () => {}
 const motionAllowed = () =>
-  typeof window !== 'undefined' &&
   window.matchMedia('(prefers-reduced-motion: no-preference)').matches &&
   !navigator.connection?.saveData
 
@@ -34,9 +34,15 @@ const motionAllowed = () =>
 // less motion or less data. The still underneath is the poster. The pause
 // control appears once the loop is actually playing and always reports what
 // the video is doing, not what was last clicked.
-export function LoopVideo({ name, label, className, toggleStyle }) {
+export function LoopVideo({ name, label, className, toggleStyle, minWidth = 0 }) {
   const ref = useRef(null)
-  const [enabled] = useState(motionAllowed)
+  // Decided after hydration: the prerendered HTML never has the video, so
+  // server and browser markup match.
+  const enabled = useSyncExternalStore(
+    noSubscribe,
+    () => motionAllowed() && window.matchMedia(`(min-width: ${minWidth}px)`).matches,
+    () => false,
+  )
   const [started, setStarted] = useState(false)
   const [paused, setPaused] = useState(true)
 

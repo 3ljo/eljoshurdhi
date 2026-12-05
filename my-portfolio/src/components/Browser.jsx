@@ -33,11 +33,3 @@ export function Browser({ url, shot, long = false, alt, note, sizes = '(min-widt
     </figure>
   )
 }
-
-export function Phone({ shot, alt }) {
-  return (
-    <div className="phone">
-      <img src={`/media/shots/${shot}-mobile.webp`} alt={alt} loading="lazy" decoding="async" width="390" height="844" />
-    </div>
-  )
-}

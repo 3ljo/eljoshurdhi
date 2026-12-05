@@ -1,46 +1,36 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
-import { navLinks, primaryCta } from '../lib/siteConfig'
+import { navLinks } from '../lib/siteConfig'
 import { focusSection } from '../lib/focusSection'
+import BookCall from './BookCall'
 import { Icon } from './Icons'
 
-// The magazine's running head: the name on the left, sections and
-// the one call to action on the right. On phones the sections open as the
-// issue's contents page.
+// The sticky header: the name on the left, sections and the one call to
+// action on the right. It never hides, so "Book a free 15-min call" is always
+// one tap away. On phones the sections open as a full-screen menu.
 export default function RunningHead() {
   const [open, setOpen] = useState(false)
-  const [hidden, setHidden] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const lastScroll = useRef(0)
   const openButton = useRef(null)
   const closeButton = useRef(null)
   const panel = useRef(null)
   // False when the menu closes because a link was chosen: focus then goes to
   // the destination, not back to the menu button.
   const returnFocus = useRef(true)
-  const location = useLocation()
-  const navigate = useNavigate()
 
   useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY
-      setScrolled(y > 8)
-      setHidden(y > lastScroll.current && y > 420)
-      lastScroll.current = y
-    }
+    const onScroll = () => setScrolled(window.scrollY > 8)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // While the contents page is open: lock the page, move focus in, keep Tab
-  // inside, close on Escape, and hand focus back to the button on close.
+  // While the menu is open: lock the page, move focus in, keep Tab inside,
+  // close on Escape, and hand focus back to the button on close.
   useEffect(() => {
     if (!open) return undefined
     const opener = openButton.current
     returnFocus.current = true
     document.body.style.overflow = 'hidden'
-    // Everything behind the contents page leaves the accessibility tree.
     const behind = ['.skip-link', '.runhead', '#main', '.colophon'].map(sel => document.querySelector(sel)).filter(Boolean)
     behind.forEach(el => el.setAttribute('inert', ''))
     closeButton.current?.focus({ preventScroll: true })
@@ -70,48 +60,42 @@ export default function RunningHead() {
     }
   }, [open])
 
-  // "/#how-it-works": scroll when already home, otherwise navigate and let
-  // the app scroll once Home renders.
-  const goToHash = (e, href) => {
+  // A link in the open menu: close the menu first (it makes the page inert),
+  // then go to the section. Off the home page, let the browser navigate.
+  const goTo = e => {
+    const href = e.currentTarget.getAttribute('href')
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    // An outside link (the calendar) or another page: just close the menu.
+    if (!href.startsWith('/#') || window.location.pathname !== '/') {
+      setOpen(false)
+      return
+    }
     e.preventDefault()
     returnFocus.current = false
     setOpen(false)
     const id = href.split('#')[1]
-    if (location.pathname === '/') requestAnimationFrame(() => focusSection(id))
-    else navigate(href)
+    requestAnimationFrame(() => {
+      history.pushState(null, '', `#${id}`)
+      focusSection(id)
+    })
   }
-  const chooseRoute = () => {
-    returnFocus.current = false
-    setOpen(false)
-  }
-
-  const contents = [{ label: 'Cover', href: '/', type: 'route' }, ...navLinks, { label: 'Contact', href: '/contact', type: 'route' }]
 
   return (
     <>
-      <header className="runhead" data-hidden={hidden && !open} data-scrolled={scrolled}>
+      <header className="runhead" data-scrolled={scrolled}>
         <nav className="runhead__bar" aria-label="Main">
-          <Link to="/" className="runhead__title" aria-label="Eljo Shurdhi. Home">
+          <a href="/" className="runhead__title" aria-label="Eljo Shurdhi, home">
             <span>Eljo</span>
-          </Link>
+          </a>
 
           <div className="runhead__nav">
-            {navLinks.map(link =>
-              link.type === 'hash' ? (
-                <a key={link.href} href={link.href} onClick={e => goToHash(e, link.href)}>
-                  {link.label}
-                </a>
-              ) : (
-                <NavLink key={link.href} to={link.href}>
-                  {link.label}
-                </NavLink>
-              ),
-            )}
+            {navLinks.map(link => (
+              <a key={link.href} href={link.href}>
+                {link.label}
+              </a>
+            ))}
           </div>
-          <Link to="/contact" className="btn runhead__cta">
-            {primaryCta}
-          </Link>
+          <BookCall className="btn runhead__cta" arrow={false} />
 
           <button
             ref={openButton}
@@ -136,34 +120,16 @@ export default function RunningHead() {
           </button>
         </div>
         <ul className="contents__list">
-          {contents.map((link, i) => {
-            const current = link.type === 'route' && link.href === location.pathname
-            const inner = (
-              <>
+          {[...navLinks, { label: 'Contact', href: '/#contact' }].map(link => (
+            <li key={link.href}>
+              <a href={link.href} onClick={goTo}>
                 <span className="display">{link.label}</span>
-                <span className="folio-num tnum">{String(i + 1).padStart(2, '0')}</span>
-              </>
-            )
-            return (
-              <li key={link.href}>
-                {link.type === 'hash' ? (
-                  <a href={link.href} onClick={e => goToHash(e, link.href)}>
-                    {inner}
-                  </a>
-                ) : (
-                  <Link to={link.href} onClick={chooseRoute} aria-current={current ? 'page' : undefined}>
-                    {inner}
-                  </Link>
-                )}
-              </li>
-            )
-          })}
+              </a>
+            </li>
+          ))}
         </ul>
         <div className="contents__foot">
-          <Link to="/contact" className="btn btn-lg" style={{ width: '100%' }} onClick={chooseRoute}>
-            {primaryCta}
-            <Icon name="arrowRight" className="btn-arrow" />
-          </Link>
+          <BookCall className="btn btn-lg contents__cta" onClick={goTo} />
         </div>
       </div>
     </>

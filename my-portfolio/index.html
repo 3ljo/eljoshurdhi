@@ -2,31 +2,47 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#fafafa" />
 
-    <title>Eljo Shurdhi — Websites Built to Bring You Customers</title>
-    <meta name="description" content="Websites built to bring your business more calls, bookings and sales. Fixed price in writing, live in weeks, not months. Eljo Shurdhi, Tirana." />
-    <meta name="author" content="Eljo Shurdhi" />
-    <meta name="keywords" content="Eljo Shurdhi, website for small business, web designer Tirana, business website Albania, online booking website, online store, Tirana" />
+    <title>Eljo Shurdhi · More Bookings, Calls and Customers for Local Businesses</title>
+    <meta name="description" content="Websites, Google visibility and Instagram that turn searches into appointments, for US salons, barbers, roofers, cleaners and restaurants. Book a free 15-min call." />
+    <!-- The site's address comes from VITE_SITE_URL in .env: change it there when the custom domain is live. -->
+    <link rel="canonical" href="%VITE_SITE_URL%/" />
 
-    <!-- Open Graph / LinkedIn / Facebook -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Link previews: Facebook, Instagram, WhatsApp, LinkedIn, iMessage -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://eljoshurdhi.vercel.app/" />
-    <meta property="og:title" content="Eljo Shurdhi — Websites Built to Bring You Customers" />
-    <meta property="og:description" content="Websites built to bring your business more calls, bookings and sales. Fixed price in writing, live in weeks." />
-    <meta property="og:image" content="https://eljoshurdhi.vercel.app/og-image.png" />
+    <meta property="og:site_name" content="Eljo Shurdhi" />
+    <meta property="og:url" content="%VITE_SITE_URL%/" />
+    <meta property="og:title" content="We bring local businesses more bookings, calls and customers" />
+    <meta property="og:description" content="Websites, Google visibility and Instagram that turn searches into appointments. Book a free 15-min call." />
+    <meta property="og:image" content="%VITE_SITE_URL%/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="We bring local businesses more bookings, calls and customers. Book a free 15-min call." />
 
-    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Eljo Shurdhi — Websites Built to Bring You Customers" />
-    <meta name="twitter:description" content="Websites built to bring your business more calls, bookings and sales. Live in weeks, not months." />
-    <meta name="twitter:image" content="https://eljoshurdhi.vercel.app/og-image.png" />
+    <meta name="twitter:title" content="We bring local businesses more bookings, calls and customers" />
+    <meta name="twitter:description" content="Websites, Google visibility and Instagram that turn searches into appointments. Book a free 15-min call." />
+    <meta name="twitter:image" content="%VITE_SITE_URL%/og-image.jpg" />
 
-
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "Eljo Shurdhi",
+        "description": "Websites, Google visibility and Instagram for local businesses.",
+        "url": "%VITE_SITE_URL%/",
+        "image": "%VITE_SITE_URL%/og-image.jpg",
+        "email": "shurdhieljo@outlook.com",
+        "areaServed": "US",
+        "address": { "@type": "PostalAddress", "addressLocality": "Tirana", "addressCountry": "AL" }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
