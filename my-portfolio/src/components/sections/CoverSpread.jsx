@@ -1,10 +1,10 @@
 import { Fragment } from 'react'
-import { brand, hero } from '../../lib/siteConfig'
+import { hero } from '../../lib/siteConfig'
 import BookCall from '../BookCall'
 import { LoopVideo, Picture } from '../Media'
 
-// The hero: the portrait on the left; on the right who it's for, the
-// outcome, the three services and the way in.
+// The hero: the portrait on the left; on the right the headline, one line
+// on what we do, and one button. Everything else lives further down.
 export default function CoverSpread() {
   return (
     <section className="spread" aria-labelledby="cover-title">
@@ -22,7 +22,6 @@ export default function CoverSpread() {
       </div>
 
       <div className="cover-right">
-        <p className="cover-eyebrow">{hero.eyebrow}</p>
         <h1 id="cover-title" className="cover-title">
           {hero.headline.map((line, i) => (
             <Fragment key={line}>
@@ -35,26 +34,9 @@ export default function CoverSpread() {
         </h1>
         <p className="cover-sub">{hero.subline}</p>
 
-        <ol className="promises">
-          {hero.services.map((service, i) => (
-            <li key={service}>
-              <span className="num" aria-hidden="true">
-                {i + 1}
-              </span>
-              <span className="txt">{service}</span>
-            </li>
-          ))}
-        </ol>
-
         <div className="cover-actions">
           <BookCall className="btn btn-block cover-cta" />
-          <a href="/#packages" className="text-link cover-secondary">
-            See packages
-          </a>
         </div>
-        <p className="cover-email">
-          Or email <a href={`mailto:${brand.email}`}>{brand.email}</a>
-        </p>
       </div>
     </section>
   )

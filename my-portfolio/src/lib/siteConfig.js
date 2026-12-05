@@ -50,11 +50,10 @@ export const navLinks = [
 ]
 
 export const hero = {
-  eyebrow: 'For salons, barbers, roofers, painters, cleaners and restaurants',
-  // One line per array item; the headline is set line by line.
-  headline: ['We bring local', 'businesses more', 'bookings, calls', 'and customers.'],
-  subline: 'Websites, Google visibility and Instagram that turn searches into appointments.',
-  services: ['A website that gets you booked', 'Show up when people search on Google', 'An Instagram that sends people your way'],
+  // One line per array item; the headline is set line by line. Keep each
+  // line to about 16 characters so it fits a phone screen.
+  headline: ['Your next', 'customers are', 'searching Google', 'right now.', 'We make sure', 'they find you.'],
+  subline: 'Websites, Google and Instagram for local businesses.',
 }
 
 // Work. `kind: 'concept'` = built on a licensed template to show what's
