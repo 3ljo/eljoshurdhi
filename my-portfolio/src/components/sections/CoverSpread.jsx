@@ -15,7 +15,7 @@ export default function CoverSpread() {
           sizes="(min-width: 1024px) 50vw, 100vw"
           alt="Eljo Shurdhi in a black t-shirt, arms crossed, in front of a graffiti wall"
         />
-        <LoopVideo name="portrait" label="the moving portrait" minWidth={1024} toggleStyle={{ left: '1rem', bottom: '1rem' }} />
+        <LoopVideo name="portrait" label="the moving portrait" toggleStyle={{ right: '1rem', bottom: '1rem' }} />
         <p className="masthead" aria-hidden="true">
           <span>Eljo</span>
         </p>
