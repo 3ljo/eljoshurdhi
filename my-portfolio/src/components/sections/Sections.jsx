@@ -1,4 +1,5 @@
-import { about, faqs, packages, processSteps, promise, testimonials, work } from '../../lib/siteConfig'
+import { useState } from 'react'
+import { about, faqs, packages, processSteps, promise, testimonials, videoAds, work } from '../../lib/siteConfig'
 import { Browser } from '../Browser'
 import { SectionCta } from '../BookCall'
 import { Icon } from '../Icons'
@@ -13,7 +14,7 @@ export function Work() {
             Work
           </h2>
           <p className="lead">
-            Two concepts and one live project. Concepts are built on licensed templates to show what your site could look like. They are not client sites.
+            Websites and video ads I’ve made. Concepts are built on licensed templates to show what your site could look like. Nothing here is a client project.
           </p>
         </div>
         <ul className="templates work">
@@ -38,9 +39,43 @@ export function Work() {
             </li>
           ))}
         </ul>
+        <h3 id="ads-title" className="display d-lg work__subhead">
+          Video ads
+        </h3>
+        <p className="lead">30-second ads for Instagram, TikTok and Facebook. I made these to advertise my own studio. Yours would show your business.</p>
+        <ul className="ads" aria-labelledby="ads-title">
+          {videoAds.map(ad => (
+            <AdCard key={ad.slug} ad={ad} />
+          ))}
+        </ul>
         <SectionCta text="Want one like this for your business?" />
       </div>
     </section>
+  )
+}
+
+// A vertical ad: the still first, the video (with sound and controls) only
+// after a tap, so nothing heavy loads until someone asks for it.
+function AdCard({ ad }) {
+  const [playing, setPlaying] = useState(false)
+  return (
+    <li className="ad">
+      <div className="ad__frame">
+        {playing ? (
+          <video src={`/media/ads/${ad.slug}.mp4`} poster={`/media/ads/${ad.slug}.jpg`} controls autoPlay playsInline />
+        ) : (
+          <button type="button" className="ad__play" onClick={() => setPlaying(true)}>
+            <img src={`/media/ads/${ad.slug}.jpg`} alt="" width="540" height="960" loading="lazy" decoding="async" />
+            <span className="ad__icon" aria-hidden="true">
+              <Icon name="play" strokeWidth={2.4} />
+            </span>
+            <span className="sr-only">Play the {ad.title} ad, 30 seconds, with sound</span>
+          </button>
+        )}
+      </div>
+      <h4>{ad.title}</h4>
+      <p>{ad.about}</p>
+    </li>
   )
 }
 

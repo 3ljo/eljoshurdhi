@@ -12,7 +12,6 @@
 
 export const brand = {
   name: 'Eljo Shurdhi',
-  location: 'Tirana, Albania',
   // Shown on the site and used by the email fallback of the contact form.
   email: 'shurdhieljo@outlook.com',
   whatsapp: 'https://wa.me/355682080411',
@@ -82,6 +81,36 @@ export const work = [
     note: 'Built on a licensed template.',
   },
   {
+    slug: 'hotel',
+    kind: 'concept',
+    title: 'Hotel & restaurant site',
+    business: 'Hotel, B&B or restaurant',
+    does: 'Big photos, rooms and menu up front, and a clear way to book a table or a stay.',
+    href: 'https://st.ourhtmldemo.com/new/Grandeur/?storefront=envato-elements',
+    shot: 'tpl-grandeur',
+    note: 'Built on a licensed template.',
+  },
+  {
+    slug: 'sage',
+    kind: 'live',
+    title: 'Online shop',
+    business: 'Shop or small brand',
+    does: 'Takes shoppers from browsing to checkout: products, cart and payment.',
+    href: 'https://ecomerce-sage-eight.vercel.app/',
+    shot: 'sage',
+    note: 'Designed and built from scratch. A demo store, not a client shop.',
+  },
+  {
+    slug: 'receptionist',
+    kind: 'live',
+    title: 'AI receptionist',
+    business: 'Salon, clinic or any business that takes calls',
+    does: 'Answers the phone day and night, answers questions and books the appointment.',
+    href: 'https://ai-recepsionist-codo.vercel.app/',
+    shot: 'aireceptionist',
+    note: 'Designed and built from scratch. The app sits behind a sign-in.',
+  },
+  {
     slug: 'eshb',
     kind: 'live',
     title: 'ESHB',
@@ -91,6 +120,17 @@ export const work = [
     shot: 'eshb',
     note: 'Designed and built from scratch.',
   },
+]
+
+// Video ads Eljo made (30 s, 9:16, voice and music). Files live in
+// public/media/ads as <slug>.mp4 with a <slug>.jpg still. They advertise this
+// studio; they are not client ads, and the Work section says so.
+export const videoAds = [
+  { slug: 'next-level', title: 'Next Level', about: 'Real footage, game-style levels: found, trusted, booked.' },
+  { slug: 'the-road-real', title: 'The Road', about: 'Real footage: the road a customer takes, from Google to booked.' },
+  { slug: 'the-road', title: 'The Road (motion)', about: 'The same story, fully animated.' },
+  { slug: 'lights-on', title: 'Lights On', about: 'A 3D night street where every shop is lit except yours.' },
+  { slug: 'found', title: 'Found', about: 'Short and direct: if they can’t find you, they book someone else.' },
 ]
 
 // PLACEHOLDER: real testimonials only. Add one object per client, with their
@@ -173,7 +213,7 @@ export const promise = {
 export const about = {
   title: 'Hi, I’m Eljo',
   paragraphs: [
-    'I run this small studio from Tirana, Albania. I build websites and set up Google and Instagram for local businesses in the US.',
+    'I run this small studio. I build websites and set up Google and Instagram for local businesses in the US.',
     'I’ve built online stores, booking tools and launch sites. Now I focus on one thing: helping local businesses get more calls and bookings.',
     'When you work with us, you talk to me. I’ll tell you honestly what your business needs, and what it doesn’t.',
   ],
@@ -193,9 +233,9 @@ export const faqs = [
       'Half to start and half when your site goes live. You get a simple invoice, and you can pay by card or bank transfer.',
   },
   {
-    question: 'You’re in Albania. How does that work with US time zones?',
+    question: 'Do we need to meet in person?',
     answer:
-      'Tirana is 6 hours ahead of New York and 9 hours ahead of Los Angeles. We book calls in your morning or early afternoon. Everything else happens by email or WhatsApp, so you never wait for a meeting.',
+      'No. We talk on a video call at a time that suits you. Everything else happens by email or WhatsApp, so you never wait for a meeting.',
   },
   {
     question: 'What do you need from me?',

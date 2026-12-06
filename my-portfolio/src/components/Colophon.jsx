@@ -13,7 +13,7 @@ export default function Colophon() {
               Eljo
             </p>
             <p style={{ marginTop: '1.25rem', maxWidth: '34ch', fontWeight: 700, color: 'var(--on-ink-2)' }}>
-              {brand.name}. A small digital marketing studio in {brand.location}, bringing US local businesses more bookings, calls and customers.
+              {brand.name}. A small digital marketing studio bringing US local businesses more bookings, calls and customers.
             </p>
           </div>
           <div>
@@ -69,7 +69,7 @@ export default function Colophon() {
         </div>
         <div className="colophon__base">
           <span suppressHydrationWarning>
-            © {new Date().getFullYear()} {brand.name} · {brand.location}
+            © {new Date().getFullYear()} {brand.name}
           </span>
         </div>
       </div>
