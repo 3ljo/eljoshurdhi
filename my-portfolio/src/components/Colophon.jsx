@@ -1,8 +1,12 @@
+import { allLandingPages } from '../lib/landingPages'
 import { brand, navLinks, socials } from '../lib/siteConfig'
+import { useContext } from 'react'
+import { ContactHref } from '../lib/contactHref'
 import { BrandIcon, Icon } from './Icons'
 
 export default function Colophon() {
-  const sections = [...navLinks, { label: 'Contact', href: '/#contact' }]
+  const contactHref = useContext(ContactHref)
+  const sections = [...navLinks, { label: 'Contact', href: contactHref }]
 
   return (
     <footer className="colophon on-ink">
@@ -56,8 +60,18 @@ export default function Colophon() {
               </ul>
             </div>
           )}
+          <nav aria-label="Who I work with">
+            <h2>Who I work with</h2>
+            <ul>
+              {allLandingPages.map(p => (
+                <li key={p.slug}>
+                  <a href={`/${p.slug}`}>{p.short}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
           <nav aria-label="Footer">
-            <h2>On this page</h2>
+            <h2>Sections</h2>
             <ul>
               {sections.map(link => (
                 <li key={link.href}>

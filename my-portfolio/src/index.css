@@ -1203,9 +1203,14 @@
   display: grid;
   gap: 2.5rem 3rem;
 }
-@media (min-width: 800px) {
+@media (min-width: 640px) {
   .colophon__grid {
-    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 1100px) {
+  .colophon__grid {
+    grid-template-columns: 1.5fr repeat(4, 1fr);
   }
 }
 .colophon__mark {
@@ -1988,4 +1993,102 @@ fieldset[aria-invalid='true'] .choice span {
   .masthead span {
     font-size: calc((100vw * 0.8) * 0.27);
   }
+}
+
+/* ------------------------------------------------------------- landing pages */
+
+/* "Who I work with": one big link per trade */
+.trades {
+  list-style: none;
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0 clamp(1.5rem, 3vw, 3rem);
+}
+@media (min-width: 700px) {
+  .trades {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .trades {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.trades a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3rem;
+  padding-block: 1.1rem;
+  border-top: 2px solid var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.25rem);
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+}
+.trades svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  transition: transform 200ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .trades a:hover svg {
+    transform: translateX(4px);
+  }
+}
+
+.landing-crumbs {
+  display: block;
+  color: var(--ink-3);
+}
+.landing-crumbs a {
+  color: inherit;
+}
+.landing-title {
+  margin-top: 1rem;
+  max-width: 16ch;
+  text-wrap: balance;
+}
+.landing-intro {
+  display: grid;
+  gap: 1rem;
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+  max-width: 62ch;
+}
+.landing-intro p:not(.lead) {
+  font-size: 1.1rem;
+  line-height: 1.55;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.landing-intro .lead {
+  max-width: none;
+}
+@media (min-width: 900px) {
+  .landing-problems {
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  }
+}
+.landing-included {
+  display: grid;
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: start;
+}
+@media (min-width: 960px) {
+  .landing-included {
+    grid-template-columns: 1.3fr 1fr;
+  }
+}
+.landing-list {
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+  gap: 0.75rem;
+  font-size: 1.1rem;
+}
+.landing-package .package__for {
+  margin: 0;
 }

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { allLandingPages } from '../../lib/landingPages'
 import { about, faqs, packages, processSteps, promise, testimonials, videoAds, work } from '../../lib/siteConfig'
 import { Browser } from '../Browser'
 import { SectionCta } from '../BookCall'
@@ -11,7 +12,7 @@ export function Work() {
       <div className="wrap">
         <div className="dept-head">
           <h2 id="work-title" className="display d-xl">
-            Work
+            Website examples for local businesses
           </h2>
           <p className="lead">
             Websites and video ads I’ve made. Concepts are built on licensed templates to show what your site could look like. Nothing here is a client project.
@@ -31,7 +32,13 @@ export function Work() {
                 alt={`Screenshot of the ${item.title.toLowerCase()} ${item.kind === 'concept' ? 'concept' : 'site'}`}
                 sizes="(min-width: 1100px) 30vw, (min-width: 700px) 45vw, 100vw"
               />
-              <a href={item.href} target="_blank" rel="noopener noreferrer" className="text-link work__link">
+              <a
+                href={item.href}
+                target="_blank"
+                // Template demos are someone else's page: don't pass ranking to them.
+                rel={item.kind === 'concept' ? 'nofollow noopener noreferrer' : 'noopener noreferrer'}
+                className="text-link work__link"
+              >
                 {item.kind === 'concept' ? 'View the concept' : 'Open the live site'}
                 <span className="sr-only">: {item.title}, opens in a new tab</span>
                 <Icon name="arrowUpRight" />
@@ -62,20 +69,64 @@ function AdCard({ ad }) {
     <li className="ad">
       <div className="ad__frame">
         {playing ? (
-          <video src={`/media/ads/${ad.slug}.mp4`} poster={`/media/ads/${ad.slug}.jpg`} controls autoPlay playsInline />
+          <video
+            src={`/media/ads/${ad.slug}.mp4`}
+            poster={`/media/ads/${ad.slug}.jpg`}
+            controls
+            autoPlay
+            playsInline
+            aria-label={`“${ad.title}”, 30-second video ad`}
+          />
         ) : (
-          <button type="button" className="ad__play" onClick={() => setPlaying(true)}>
-            <img src={`/media/ads/${ad.slug}.jpg`} alt="" width="540" height="960" loading="lazy" decoding="async" />
+          <button
+            type="button"
+            className="ad__play"
+            onClick={() => setPlaying(true)}
+            aria-label={`Play “${ad.title}”, a 30-second video ad for Eljo Shurdhi’s studio, with sound`}
+          >
+            <img
+              src={`/media/ads/${ad.slug}.jpg`}
+              alt={`Still from “${ad.title}”, a 30-second vertical video ad`}
+              width="540"
+              height="960"
+              loading="lazy"
+              decoding="async"
+            />
             <span className="ad__icon" aria-hidden="true">
               <Icon name="play" strokeWidth={2.4} />
             </span>
-            <span className="sr-only">Play the {ad.title} ad, 30 seconds, with sound</span>
           </button>
         )}
       </div>
       <h4>{ad.title}</h4>
       <p>{ad.about}</p>
     </li>
+  )
+}
+
+// Links to the page for each trade and the Google Business Profile page.
+export function WhoIWorkWith() {
+  return (
+    <section id="who" className="dept dept--paper-2" aria-labelledby="who-title">
+      <div className="wrap">
+        <div className="dept-head">
+          <h2 id="who-title" className="display d-xl">
+            Who I work with
+          </h2>
+          <p className="lead">Local businesses where the next customer starts with a search. Pick yours to see what your site would include.</p>
+        </div>
+        <ul className="trades">
+          {allLandingPages.map(p => (
+            <li key={p.slug}>
+              <a href={`/${p.slug}`}>
+                {p.short}
+                <Icon name="arrowRight" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   )
 }
 
@@ -119,7 +170,7 @@ export function Packages() {
       <div className="wrap">
         <div className="dept-head">
           <h2 id="packages-title" className="display d-xl">
-            Packages
+            Website packages and pricing
           </h2>
           <p className="lead">Pick where your business is today. Your final price is confirmed on the call.</p>
         </div>
@@ -248,7 +299,7 @@ export function Faq() {
       <div className="wrap">
         <div className="dept-head">
           <h2 id="faq-title" className="display d-xl">
-            Questions
+            FAQ: websites for local businesses
           </h2>
           <p className="lead">Straight answers. Anything else, ask on the call.</p>
         </div>

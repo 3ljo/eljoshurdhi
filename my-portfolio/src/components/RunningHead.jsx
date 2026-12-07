@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useContext, useEffect, useRef, useState } from 'react'
 import { navLinks } from '../lib/siteConfig'
 import { focusSection } from '../lib/focusSection'
+import { ContactHref } from '../lib/contactHref'
 import BookCall from './BookCall'
 import { Icon } from './Icons'
 
@@ -9,6 +10,7 @@ import { Icon } from './Icons'
 // one tap away. On phones the sections open as a full-screen menu.
 export default function RunningHead() {
   const [open, setOpen] = useState(false)
+  const contactHref = useContext(ContactHref)
   const [scrolled, setScrolled] = useState(false)
   const openButton = useRef(null)
   const closeButton = useRef(null)
@@ -61,19 +63,20 @@ export default function RunningHead() {
   }, [open])
 
   // A link in the open menu: close the menu first (it makes the page inert),
-  // then go to the section. Off the home page, let the browser navigate.
+  // then go to the section. A section on another page: let the browser navigate.
   const goTo = e => {
     const href = e.currentTarget.getAttribute('href')
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
     // An outside link (the calendar) or another page: just close the menu.
-    if (!href.startsWith('/#') || window.location.pathname !== '/') {
+    const [path, id] = href.split('#')
+    const samePage = id && (path === '' || path === window.location.pathname) && document.getElementById(id)
+    if (!samePage) {
       setOpen(false)
       return
     }
     e.preventDefault()
     returnFocus.current = false
     setOpen(false)
-    const id = href.split('#')[1]
     requestAnimationFrame(() => {
       history.pushState(null, '', `#${id}`)
       focusSection(id)
@@ -120,7 +123,7 @@ export default function RunningHead() {
           </button>
         </div>
         <ul className="contents__list">
-          {[...navLinks, { label: 'Contact', href: '/#contact' }].map(link => (
+          {[...navLinks, { label: 'Contact', href: contactHref }].map(link => (
             <li key={link.href}>
               <a href={link.href} onClick={goTo}>
                 <span className="display">{link.label}</span>

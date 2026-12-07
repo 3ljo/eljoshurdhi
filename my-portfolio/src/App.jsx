@@ -2,34 +2,45 @@ import Colophon from './components/Colophon'
 import RunningHead from './components/RunningHead'
 import Contact from './components/sections/Contact'
 import CoverSpread from './components/sections/CoverSpread'
-import { About, Faq, FixedPrice, HowItWorks, Packages, Testimonials, Work } from './components/sections/Sections'
+import { About, Faq, FixedPrice, HowItWorks, Packages, Testimonials, WhoIWorkWith, Work } from './components/sections/Sections'
+import { ContactHref } from './lib/contactHref'
+import { landingBySlug } from './lib/landingPages'
+import LandingPage from './pages/LandingPage'
 import NotFound from './pages/NotFound'
 
-// One page, every section ending in the same next step. `page` is '404' only
-// for the prerendered not-found page.
+// `page` is 'home', '404', or the slug of a landing page
+// (src/lib/landingPages.js). Each is prerendered to its own HTML file.
 export default function App({ page = 'home' }) {
+  const landing = landingBySlug[page]
+  let body
+  if (page === '404') body = <NotFound />
+  else if (landing) body = <LandingPage page={landing} />
+  else
+    body = (
+      <main id="main">
+        <CoverSpread />
+        <Work />
+        <WhoIWorkWith />
+        <HowItWorks />
+        <Packages />
+        <FixedPrice />
+        <About />
+        <Testimonials />
+        <Faq />
+        <Contact />
+      </main>
+    )
+
   return (
-    <div className="site">
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
-      <RunningHead />
-      {page === '404' ? (
-        <NotFound />
-      ) : (
-        <main id="main">
-          <CoverSpread />
-          <Work />
-          <HowItWorks />
-          <Packages />
-          <FixedPrice />
-          <About />
-          <Testimonials />
-          <Faq />
-          <Contact />
-        </main>
-      )}
-      <Colophon />
-    </div>
+    <ContactHref.Provider value={page === '404' ? '/#contact' : '#contact'}>
+      <div className="site">
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+        <RunningHead />
+        {body}
+        <Colophon />
+      </div>
+    </ContactHref.Provider>
   )
 }

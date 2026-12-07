@@ -6,13 +6,15 @@
     <meta name="theme-color" content="#fafafa" />
 
     <title>Eljo Shurdhi · More Bookings, Calls and Customers for Local Businesses</title>
-    <meta name="description" content="Websites, Google visibility and Instagram that turn searches into appointments, for US salons, barbers, roofers, cleaners and restaurants. Book a free 15-min call." />
+    <meta name="description" content="Websites, Google and Instagram setup for US local businesses: salons, barbers, roofers, cleaners and restaurants. Book a free 15-min call." />
     <!-- The site's address comes from VITE_SITE_URL in .env: change it there when the custom domain is live. -->
     <link rel="canonical" href="%VITE_SITE_URL%/" />
 
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
 
     <!-- Link previews: Facebook, Instagram, WhatsApp, LinkedIn, iMessage -->
     <meta property="og:type" content="website" />
@@ -30,18 +32,7 @@
     <meta name="twitter:description" content="Websites, Google visibility and Instagram that turn searches into appointments. Book a free 15-min call." />
     <meta name="twitter:image" content="%VITE_SITE_URL%/og-image.jpg" />
 
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        "name": "Eljo Shurdhi",
-        "description": "Websites, Google visibility and Instagram for local businesses.",
-        "url": "%VITE_SITE_URL%/",
-        "image": "%VITE_SITE_URL%/og-image.jpg",
-        "email": "shurdhieljo@outlook.com",
-        "areaServed": "US"
-      }
-    </script>
+    <!-- JSON-LD, preloads and per-page tags are added by scripts/prerender.mjs -->
   </head>
   <body>
     <div id="root"></div>

@@ -45,10 +45,22 @@ export function LoopVideo({ name, label, className, toggleStyle, minWidth = 0 })
   )
   const [started, setStarted] = useState(false)
   const [paused, setPaused] = useState(true)
+  // The still paints first and stays the page's main image; the loop only
+  // starts loading once the visitor scrolls, taps, types or moves the mouse.
+  // That keeps the first screen fast (Largest Contentful Paint) on phones.
+  const [armed, setArmed] = useState(false)
+
+  useEffect(() => {
+    if (!enabled || armed) return undefined
+    const events = ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'scroll', 'keydown']
+    const arm = () => setArmed(true)
+    events.forEach(e => window.addEventListener(e, arm, { once: true, passive: true }))
+    return () => events.forEach(e => window.removeEventListener(e, arm))
+  }, [enabled, armed])
 
   useEffect(() => {
     const video = ref.current
-    if (!enabled || !video) return undefined
+    if (!enabled || !armed || !video) return undefined
     video.muted = true
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -63,7 +75,7 @@ export function LoopVideo({ name, label, className, toggleStyle, minWidth = 0 })
     )
     observer.observe(video)
     return () => observer.disconnect()
-  }, [enabled, name])
+  }, [enabled, armed, name])
 
   if (!enabled) return null
 

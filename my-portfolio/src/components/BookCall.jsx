@@ -1,3 +1,5 @@
+import { useContext } from 'react'
+import { ContactHref } from '../lib/contactHref'
 import { calendarUrl, primaryCta } from '../lib/siteConfig'
 import { Icon } from './Icons'
 
@@ -5,9 +7,10 @@ import { Icon } from './Icons'
 // siteConfig; until then it takes the visitor to the contact form.
 export default function BookCall({ className = 'btn', label = primaryCta, arrow = true, onClick }) {
   const external = Boolean(calendarUrl)
+  const contactHref = useContext(ContactHref)
   return (
     <a
-      href={external ? calendarUrl : '/#contact'}
+      href={external ? calendarUrl : contactHref}
       className={className}
       onClick={onClick}
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
