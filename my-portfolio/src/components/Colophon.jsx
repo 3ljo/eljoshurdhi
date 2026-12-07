@@ -1,4 +1,4 @@
-import { allLandingPages } from '../lib/landingPages'
+import { gbpPage, landingPages } from '../lib/landingPages'
 import { brand, navLinks, socials } from '../lib/siteConfig'
 import { useContext } from 'react'
 import { ContactHref } from '../lib/contactHref'
@@ -17,7 +17,7 @@ export default function Colophon() {
               Eljo
             </p>
             <p style={{ marginTop: '1.25rem', maxWidth: '34ch', fontWeight: 700, color: 'var(--on-ink-2)' }}>
-              {brand.name}. A small digital marketing studio bringing US local businesses more bookings, calls and customers.
+              {brand.name}. A small digital marketing studio bringing businesses, local or online, more customers, sales and bookings.
             </p>
           </div>
           <div>
@@ -60,14 +60,17 @@ export default function Colophon() {
               </ul>
             </div>
           )}
-          <nav aria-label="Who I work with">
-            <h2>Who I work with</h2>
+          <nav aria-label="More pages">
+            <h2>More pages</h2>
             <ul>
-              {allLandingPages.map(p => (
+              {landingPages.map(p => (
                 <li key={p.slug}>
                   <a href={`/${p.slug}`}>{p.short}</a>
                 </li>
               ))}
+              <li>
+                <a href={`/${gbpPage.slug}`}>{gbpPage.short}</a>
+              </li>
             </ul>
           </nav>
           <nav aria-label="Footer">

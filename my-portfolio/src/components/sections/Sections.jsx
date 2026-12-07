@@ -1,6 +1,7 @@
-import { useState } from 'react'
-import { allLandingPages } from '../../lib/landingPages'
-import { about, faqs, packages, processSteps, promise, testimonials, videoAds, work } from '../../lib/siteConfig'
+import { useContext, useState } from 'react'
+import { ContactHref } from '../../lib/contactHref'
+import { landingPages } from '../../lib/landingPages'
+import { about, clientTypes, faqs, packages, processSteps, promise, services, testimonials, videoAds, work } from '../../lib/siteConfig'
 import { Browser } from '../Browser'
 import { SectionCta } from '../BookCall'
 import { Icon } from '../Icons'
@@ -12,7 +13,7 @@ export function Work() {
       <div className="wrap">
         <div className="dept-head">
           <h2 id="work-title" className="display d-xl">
-            Website examples for local businesses
+            Websites, stores and ads I’ve made
           </h2>
           <p className="lead">
             Websites and video ads I’ve made. Concepts are built on licensed templates to show what your site could look like. Nothing here is a client project.
@@ -104,19 +105,64 @@ function AdCard({ ad }) {
   )
 }
 
-// Links to the page for each trade and the Google Business Profile page.
-export function WhoIWorkWith() {
+// What I do: one card per service, near the top of the page.
+export function Services() {
   return (
-    <section id="who" className="dept dept--paper-2" aria-labelledby="who-title">
+    <section id="services" className="dept dept--paper-2" aria-labelledby="services-title">
+      <div className="wrap">
+        <div className="dept-head">
+          <h2 id="services-title" className="display d-xl">
+            What I do
+          </h2>
+          <p className="lead">Everything a business needs to be found, chosen and paid online. Pick one service or put several together.</p>
+        </div>
+        <ul className="services">
+          {services.map((item, i) => (
+            <li key={item.slug} className="service">
+              <span className="service__num" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <h3>{item.title}</h3>
+              <p>{item.benefit}</p>
+              {item.href && (
+                <a href={item.href} className="text-link">
+                  {item.linkLabel}
+                  <Icon name="arrowRight" />
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+        <SectionCta text="Not sure what you need? We’ll work it out on the call." />
+      </div>
+    </section>
+  )
+}
+
+// Businesses I help: the kinds of clients, then the trade pages as examples,
+// then a way in for everyone else.
+export function BusinessesIHelp() {
+  const contactHref = useContext(ContactHref)
+  return (
+    <section id="who" className="dept" aria-labelledby="who-title">
       <div className="wrap">
         <div className="dept-head">
           <h2 id="who-title" className="display d-xl">
-            Who I work with
+            Businesses I help
           </h2>
-          <p className="lead">Local businesses where the next customer starts with a search. Pick yours to see what your site would include.</p>
+          <p className="lead">Local or online, just starting or already selling. If people find you online, I can help more of them become customers.</p>
         </div>
+        <ul className="holds clients">
+          {clientTypes.map(type => (
+            <li key={type.title}>
+              <h3>{type.title}</h3>
+              <p>{type.description}</p>
+            </li>
+          ))}
+        </ul>
+        <h3 className="label trades__label">Examples: websites for local trades</h3>
         <ul className="trades">
-          {allLandingPages.map(p => (
+          {landingPages.map(p => (
             <li key={p.slug}>
               <a href={`/${p.slug}`}>
                 {p.short}
@@ -124,6 +170,12 @@ export function WhoIWorkWith() {
               </a>
             </li>
           ))}
+          <li>
+            <a href={contactHref} className="trades__any">
+              Any other business
+              <Icon name="arrowRight" />
+            </a>
+          </li>
         </ul>
       </div>
     </section>
@@ -172,11 +224,12 @@ export function Packages() {
           <h2 id="packages-title" className="display d-xl">
             Website packages and pricing
           </h2>
-          <p className="lead">Pick where your business is today. Your final price is confirmed on the call.</p>
+          <p className="lead">Three website packages. Pick where your business is today. Your final price is confirmed on the call.</p>
         </div>
         <ul className="packages">
           {packages.map(pkg => (
             <li key={pkg.slug} className={`package ${pkg.recommended ? 'package--pick' : ''}`}>
+              <p className="label package__kind">Website package</p>
               <div className="package__head">
                 <h3 className="display package__name">{pkg.name}</h3>
                 {pkg.recommended && <span className="price__tag">Recommended</span>}
@@ -204,6 +257,13 @@ export function Packages() {
         <p className="packages__note">
           Prices are starting points. Your final price is confirmed on the call and fixed in writing before any work starts.
         </p>
+        <div className="section-cta custom-quote">
+          <p>Need social media, ads, video or AI tools? Ask for a custom quote.</p>
+          <a href="/#contact" onClick={choosePackage('custom')} className="btn btn-lg btn-acid">
+            Ask for a custom quote
+            <Icon name="arrowRight" className="btn-arrow" />
+          </a>
+        </div>
         <SectionCta text="Not sure which one fits? We’ll tell you on the call." />
       </div>
     </section>
@@ -299,7 +359,7 @@ export function Faq() {
       <div className="wrap">
         <div className="dept-head">
           <h2 id="faq-title" className="display d-xl">
-            FAQ: websites for local businesses
+            FAQ: working with me
           </h2>
           <p className="lead">Straight answers. Anything else, ask on the call.</p>
         </div>

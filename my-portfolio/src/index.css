@@ -2092,3 +2092,83 @@ fieldset[aria-invalid='true'] .choice span {
 .landing-package .package__for {
   margin: 0;
 }
+
+/* ------------------------------------------------------------- services */
+
+.services {
+  list-style: none;
+  margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 640px) {
+  .services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .services {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.service {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+}
+.service__num {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--signal-ink);
+}
+.service h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(1.5rem, 1.2rem + 0.8vw, 1.9rem);
+  line-height: 1;
+  text-wrap: balance;
+}
+.service p {
+  font-weight: 600;
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+.service .text-link {
+  margin-top: auto;
+  padding-top: 0.4rem;
+}
+
+/* Businesses I help */
+@media (min-width: 900px) {
+  .clients {
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  }
+}
+.trades__label {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  color: var(--ink-3);
+}
+.trades a.trades__any {
+  color: var(--signal-ink);
+}
+
+/* Packages: the kind label and the custom-quote line */
+.package__kind {
+  color: var(--ink-3);
+}
+.package--pick .package__kind {
+  color: var(--ink);
+}
+.custom-quote {
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+}

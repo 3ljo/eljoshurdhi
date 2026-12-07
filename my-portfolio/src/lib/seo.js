@@ -6,17 +6,17 @@
 //
 // Used at build time by scripts/prerender.mjs, with SITE_URL passed in.
 // ---------------------------------------------------------------------------
-import { allLandingPages, landingBySlug } from './landingPages'
-import { about, brand, calendarUrl, faqs, packages, primaryCta, socials } from './siteConfig'
+import { allLandingPages, landingBySlug, landingPages } from './landingPages'
+import { about, brand, calendarUrl, clientTypes, faqs, packages, primaryCta, services, socials } from './siteConfig'
 
 export const homeMeta = {
   path: '/',
-  title: 'Eljo Shurdhi · More Bookings, Calls and Customers for Local Businesses',
+  title: 'Eljo Shurdhi · Digital Marketing Studio for Growing Businesses',
   // Under 155 characters, so Google shows it whole.
   description:
-    'Websites, Google and Instagram setup for US local businesses: salons, barbers, roofers, cleaners and restaurants. Book a free 15-min call.',
-  ogTitle: 'We bring local businesses more bookings, calls and customers',
-  ogDescription: 'Websites, Google visibility and Instagram that turn searches into appointments. Book a free 15-min call.',
+    'Websites, online stores, SEO, social media, video, paid ads, AI tools and branding for any business, anywhere. Book a free 15-min call.',
+  ogTitle: 'More customers, sales and bookings for your business',
+  ogDescription: 'Websites, social media, ads, video and AI tools for any business, local or online. Book a free 15-min call.',
 }
 
 // Every indexable page: '/' plus one per landing page.
@@ -31,6 +31,8 @@ export const pages = [
     ogDescription: p.description,
   })),
 ]
+
+const WORLDWIDE = { '@type': 'Place', name: 'Worldwide' }
 
 const amount = price => Number(price.replace(/[^0-9.]/g, ''))
 
@@ -52,19 +54,34 @@ function shared(site) {
       '@type': 'ProfessionalService',
       '@id': business,
       name: brand.name,
-      description: 'Websites, Google Business Profile setup and Instagram setup for US local businesses, built to bring in more calls and bookings.',
+      description:
+        'Digital marketing studio for any business, local or online: websites, online stores, SEO, social media, video, paid ads, AI tools and branding.',
       url: `${site}/`,
       logo: `${site}/icon-512.png`,
       image: `${site}/og-image.jpg`,
       email: brand.email,
       founder: { '@id': person },
-      areaServed: { '@type': 'Country', name: 'United States' },
+      areaServed: WORLDWIDE,
       priceRange: `From $${lowest.toLocaleString('en-US')}`,
-      knowsAbout: ['Website design', 'Google Business Profile', 'Local SEO', 'Instagram setup'],
+      knowsAbout: services.map(item => item.title),
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
-        name: 'Website packages',
-        itemListElement: packages.map(p => ({
+        name: 'Services',
+        itemListElement: [
+          ...services.map(item => ({
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: item.title,
+              description: item.benefit,
+              provider: { '@id': business },
+              areaServed: WORLDWIDE,
+            },
+          })),
+          {
+            '@type': 'OfferCatalog',
+            name: 'Website packages',
+            itemListElement: packages.map(p => ({
           '@type': 'Offer',
           name: p.name,
           description: p.forWho,
@@ -83,6 +100,8 @@ function shared(site) {
             provider: { '@id': business },
           },
         })),
+          },
+        ],
       },
       ...(socials.instagram ? { sameAs: [socials.instagram] } : {}),
     },
@@ -91,7 +110,7 @@ function shared(site) {
       '@id': person,
       name: brand.name,
       jobTitle: 'Founder',
-      description: 'Runs a small studio that builds websites and sets up Google and Instagram for local businesses in the US.',
+      description: 'Runs a small digital marketing studio that helps any business, local or online, get more customers, sales and bookings.',
       url: `${site}/#about`,
       image: `${site}/media/img/portrait-1080.webp`,
       worksFor: { '@id': business },
@@ -136,7 +155,7 @@ export function jsonLd(pageId, site) {
         description: landing.intro[1],
         url,
         provider: { '@id': `${site}/#business` },
-        areaServed: { '@type': 'Country', name: 'United States' },
+        areaServed: WORLDWIDE,
         ...(pkg
           ? {
               offers: {
@@ -169,16 +188,27 @@ export function llmsTxt(site) {
   const lines = [
     `# ${brand.name}`,
     '',
-    `> ${brand.name} is a one-person web and marketing studio for US local businesses. It builds websites and sets up Google Business Profiles and Instagram, so local customers can find the business, trust it and call or book.`,
+    `> ${brand.name} is a one-person digital marketing studio that works with any business, local or online, anywhere: local businesses, e-commerce brands, startups, personal brands and B2B companies. The goal of every project is more customers, sales and bookings.`,
     '',
     ...about.paragraphs.flatMap((p, i) => (i ? ["", p] : [p])),
     '',
-    '## Packages (starting prices, USD; the final price is fixed in writing before work starts)',
+    '## Services',
+    '',
+    ...services.map(item => `- **${item.title}**: ${item.benefit}${item.href ? ` More: ${site}${item.href}` : ''}`),
+    '',
+    'Social media, ads, video and AI tools are quoted per project. Ask for a custom quote.',
+    '',
+    '## Website packages (starting prices, USD; the final price is fixed in writing before work starts)',
     '',
     ...packages.flatMap(p => [`### ${p.name}: from ${p.price}`, '', p.forWho, '', ...p.includes.map(i => `- ${i}`), '']),
-    '## Who it is for',
+    '## Businesses I help',
     '',
-    ...allLandingPages.map(p => `- [${p.short}](${site}/${p.slug}): ${p.description}`),
+    ...clientTypes.map(t => `- **${t.title}**: ${t.description}`),
+    '- Any other business: get in touch.',
+    '',
+    '### Example pages for local trades',
+    '',
+    ...landingPages.map(p => `- [${p.short}](${site}/${p.slug}): ${p.description}`),
     '',
     '## How to get started',
     '',

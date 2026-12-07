@@ -41,6 +41,7 @@ export const socials = {
 export const primaryCta = 'Book a free 15-min call'
 
 export const navLinks = [
+  { label: 'Services', href: '/#services' },
   { label: 'Work', href: '/#work' },
   { label: 'How it works', href: '/#how-it-works' },
   { label: 'Packages', href: '/#packages' },
@@ -51,9 +52,46 @@ export const navLinks = [
 export const hero = {
   // One line per array item; the headline is set line by line. Keep each
   // line to about 16 characters so it fits a phone screen.
-  headline: ['Your next', 'customers are', 'searching Google', 'right now.', 'We make sure', 'they find you.'],
-  subline: 'Websites, Google and Instagram for local businesses.',
+  headline: ['Your next', 'customers are', 'online right now.', 'We make sure', 'they choose you.'],
+  subline: 'Websites, social media, ads, video and AI tools that bring any business more customers, sales and bookings.',
 }
+
+// What I do: one card per service, each with a one-line benefit. `href`
+// links a card to a page that goes deeper on it.
+export const services = [
+  { slug: 'websites', title: 'Websites and landing pages', benefit: 'Pages that turn visitors into calls, bookings and sales.' },
+  { slug: 'stores', title: 'Online stores', benefit: 'A shop that takes people from browsing to checkout without friction.' },
+  {
+    slug: 'seo',
+    title: 'SEO and Google Business Profile',
+    benefit: 'Show up when people search for what you sell, on Google and on the map.',
+    href: '/google-business-profile-setup',
+    linkLabel: 'Google Business Profile setup',
+  },
+  {
+    slug: 'social',
+    title: 'Social media and content',
+    benefit: 'Instagram, TikTok and LinkedIn that look sharp and stay active, without you doing the posting.',
+  },
+  { slug: 'video', title: 'Video ads and short-form video', benefit: 'Short videos made to stop the scroll and tell people why you.' },
+  { slug: 'ads', title: 'Paid ads', benefit: 'Meta, Google and TikTok ads aimed at the people most likely to buy.' },
+  {
+    slug: 'ai',
+    title: 'AI tools for businesses',
+    benefit: 'AI receptionists, chatbots and automations that answer, follow up and book for you, day and night.',
+  },
+  { slug: 'branding', title: 'Branding and design', benefit: 'A look people remember and trust, from your logo to your posts.' },
+]
+
+// Businesses I help. The trade pages (src/lib/landingPages.js) are listed
+// under this as examples.
+export const clientTypes = [
+  { title: 'Local businesses', description: 'Shops, salons, trades and restaurants that need people nearby to find them and book.' },
+  { title: 'E-commerce brands', description: 'Online stores that need more visitors, and more of them reaching checkout.' },
+  { title: 'Startups', description: 'New products that need a launch site, a clear story and their first customers.' },
+  { title: 'Personal brands', description: 'Coaches, creators and experts who want to look as good online as they are at their work.' },
+  { title: 'B2B companies', description: 'Service and software companies that need a site and content that win the meeting.' },
+]
 
 // Work. `kind: 'concept'` = built on a licensed template to show what's
 // possible, never a client site. Say so on the card. `kind: 'live'` = a real
@@ -142,7 +180,7 @@ export const testimonials = []
 export const processSteps = [
   {
     title: 'Book a free 15-min call',
-    description: 'Tell us about your business and what you want more of: calls, bookings or walk-ins.',
+    description: 'Tell us about your business and what you want more of: customers, sales or bookings.',
   },
   {
     title: 'Get a fixed price in writing',
@@ -213,8 +251,8 @@ export const promise = {
 export const about = {
   title: 'Hi, I’m Eljo',
   paragraphs: [
-    'I run this small studio. I build websites and set up Google and Instagram for local businesses in the US.',
-    'I’ve built online stores, booking tools and launch sites. Now I focus on one thing: helping local businesses get more calls and bookings.',
+    'I run this small digital marketing studio. I build websites and online stores, run social media and ads, make videos and set up AI tools, for any kind of business, anywhere.',
+    'I’ve built online stores, booking tools, launch sites and an AI receptionist. Everything I make has one job: bringing you more customers, sales and bookings.',
     'When you work with us, you talk to me. I’ll tell you honestly what your business needs, and what it doesn’t.',
   ],
 }
@@ -222,6 +260,10 @@ export const about = {
 // CONFIRM: payment terms and call hours are yours to decide. Edit to match
 // how you actually work.
 export const faqs = [
+  {
+    question: 'Do you only work with local businesses?',
+    answer: 'No. I work with any business, local or online, anywhere.',
+  },
   {
     question: 'How long does it take?',
     answer:
@@ -248,9 +290,10 @@ export const faqs = [
   },
 ]
 
-export const businessTypes = ['Salon', 'Barber', 'Roofer', 'Painter', 'Cleaner', 'Restaurant', 'Other']
+export const businessTypes = ['Local business', 'Online store', 'Startup', 'Personal brand', 'B2B company', 'Other']
 
 export const packageOptions = [
-  ...packages.map(p => ({ value: p.slug, label: `${p.name} · from ${p.price}` })),
+  ...packages.map(p => ({ value: p.slug, label: `${p.name} website · from ${p.price}` })),
+  { value: 'custom', label: 'Custom quote: social, ads, video or AI' },
   { value: 'not-sure', label: 'Not sure yet' },
 ]

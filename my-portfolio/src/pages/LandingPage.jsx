@@ -1,6 +1,8 @@
+import { useContext } from 'react'
 import { SectionCta } from '../components/BookCall'
 import { Icon } from '../components/Icons'
 import Contact from '../components/sections/Contact'
+import { ContactHref } from '../lib/contactHref'
 import { allLandingPages } from '../lib/landingPages'
 import { packages } from '../lib/siteConfig'
 
@@ -10,6 +12,7 @@ import { packages } from '../lib/siteConfig'
 export default function LandingPage({ page }) {
   const pkg = packages.find(p => p.slug === page.package)
   const others = allLandingPages.filter(p => p.slug !== page.slug)
+  const contactHref = useContext(ContactHref)
 
   return (
     <main id="main">
@@ -110,7 +113,7 @@ export default function LandingPage({ page }) {
       <section className="dept" aria-labelledby="more-title">
         <div className="wrap">
           <h2 id="more-title" className="display d-md">
-            Other businesses I work with
+            More of what I do
           </h2>
           <ul className="trades">
             {others.map(p => (
@@ -121,6 +124,12 @@ export default function LandingPage({ page }) {
                 </a>
               </li>
             ))}
+            <li>
+              <a href={contactHref} className="trades__any">
+                Any other business
+                <Icon name="arrowRight" />
+              </a>
+            </li>
           </ul>
         </div>
       </section>

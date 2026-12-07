@@ -139,7 +139,7 @@ function ContactForm() {
           name="message"
           multiline
           rows={4}
-          placeholder="For example: more bookings on weekdays, more calls for roof repairs."
+          placeholder="For example: more bookings on weekdays, more online sales, a site for our launch."
           value={fields.message}
           onChange={update('message')}
           error={errors.message}
