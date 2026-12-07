@@ -34,8 +34,6 @@ export const pages = [
 
 const WORLDWIDE = { '@type': 'Place', name: 'Worldwide' }
 
-const amount = price => Number(price.replace(/[^0-9.]/g, ''))
-
 const qa = list =>
   list.map(item => ({
     '@type': 'Question',
@@ -48,7 +46,6 @@ const qa = list =>
 function shared(site) {
   const business = `${site}/#business`
   const person = `${site}/#eljo`
-  const lowest = Math.min(...packages.map(p => amount(p.price)))
   return [
     {
       '@type': 'ProfessionalService',
@@ -62,7 +59,6 @@ function shared(site) {
       email: brand.email,
       founder: { '@id': person },
       areaServed: WORLDWIDE,
-      priceRange: `From $${lowest.toLocaleString('en-US')}`,
       knowsAbout: services.map(item => item.title),
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
@@ -86,13 +82,6 @@ function shared(site) {
           name: p.name,
           description: p.forWho,
           url: `${site}/#packages`,
-          price: amount(p.price),
-          priceCurrency: 'USD',
-          priceSpecification: {
-            '@type': 'PriceSpecification',
-            minPrice: amount(p.price),
-            priceCurrency: 'USD',
-          },
           itemOffered: {
             '@type': 'Service',
             name: `${p.name} package`,
@@ -162,9 +151,6 @@ export function jsonLd(pageId, site) {
                 '@type': 'Offer',
                 name: `${pkg.name} package`,
                 url,
-                price: amount(pkg.price),
-                priceCurrency: 'USD',
-                priceSpecification: { '@type': 'PriceSpecification', minPrice: amount(pkg.price), priceCurrency: 'USD' },
               },
             }
           : {}),
@@ -198,9 +184,9 @@ export function llmsTxt(site) {
     '',
     'Social media, ads, video and AI tools are quoted per project. Ask for a custom quote.',
     '',
-    '## Website packages (starting prices, USD; the final price is fixed in writing before work starts)',
+    '## Website packages (priced per project on a free 15-min call, then fixed in writing before work starts)',
     '',
-    ...packages.flatMap(p => [`### ${p.name}: from ${p.price}`, '', p.forWho, '', ...p.includes.map(i => `- ${i}`), '']),
+    ...packages.flatMap(p => [`### ${p.name}`, '', p.forWho, '', ...p.includes.map(i => `- ${i}`), '']),
     '## Businesses I help',
     '',
     ...clientTypes.map(t => `- **${t.title}**: ${t.description}`),

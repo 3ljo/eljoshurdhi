@@ -324,7 +324,6 @@ export const packages = [
     image: { name: 'stock-pkg-starter', alt: 'An open laptop on a desk' },
     name: 'Starter',
     forWho: 'Get online and start taking calls and bookings.',
-    price: '$649',
     recommended: false,
     includes: [
       'A one-page website built around your services',
@@ -339,7 +338,6 @@ export const packages = [
     image: { name: 'stock-pkg-growth', alt: 'A laptop showing a growth chart, next to a coffee' },
     name: 'Growth',
     forWho: 'Show up on Google when people nearby search for what you do.',
-    price: '$1,797',
     recommended: true,
     includes: [
       'Up to 5 pages: services, prices, gallery, about, contact',
@@ -354,7 +352,6 @@ export const packages = [
     image: { name: 'stock-pkg-full', alt: 'Fireworks lighting up the night sky' },
     name: 'Full Launch',
     forWho: 'Website, Google and Instagram, all set up for you.',
-    price: '$4,497',
     recommended: false,
     includes: [
       'Everything in Growth',
@@ -401,7 +398,7 @@ export const faqs = [
 export const businessTypes = ['Local business', 'Online store', 'Startup', 'Personal brand', 'B2B company', 'Other']
 
 export const packageOptions = [
-  ...packages.map(p => ({ value: p.slug, label: `${p.name} website · from ${p.price}` })),
+  ...packages.map(p => ({ value: p.slug, label: `${p.name} website` })),
   { value: 'custom', label: 'Custom quote: social, ads, video or AI' },
   { value: 'not-sure', label: 'Not sure yet' },
 ]

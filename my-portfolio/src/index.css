@@ -1208,9 +1208,10 @@
     grid-template-columns: 1fr 1fr;
   }
 }
-@media (min-width: 1100px) {
+@media (min-width: 900px) {
   .colophon__grid {
-    grid-template-columns: 1.5fr repeat(4, 1fr);
+    grid-template-columns: 2fr 1fr 1fr;
+    align-items: end;
   }
 }
 .colophon__mark {

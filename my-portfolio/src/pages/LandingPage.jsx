@@ -80,10 +80,6 @@ export default function LandingPage({ page }) {
                 <span className="price__tag">Best fit</span>
               </div>
               <p className="package__for">{page.packageWhy}</p>
-              <p className="package__price">
-                <span className="price__note">From</span>
-                <span className="price__amount">{pkg.price}</span>
-              </p>
               <a href="/#packages" className="text-link">
                 Compare all packages
                 <Icon name="arrowRight" />

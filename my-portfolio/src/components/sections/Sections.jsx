@@ -215,9 +215,9 @@ export function Packages() {
       <div className="wrap">
         <div className="dept-head">
           <h2 id="packages-title" className="display d-xl">
-            Website packages and pricing
+            Website packages
           </h2>
-          <p className="lead">Three website packages. Pick where your business is today. Your final price is confirmed on the call.</p>
+          <p className="lead">Three website packages. Pick where your business is today, and we’ll agree the price on a free call.</p>
         </div>
         <ul className="packages">
           {packages.map(pkg => (
@@ -234,10 +234,6 @@ export function Packages() {
                 {pkg.recommended && <span className="price__tag">Recommended</span>}
               </div>
               <p className="package__for">{pkg.forWho}</p>
-              <p className="package__price">
-                <span className="price__note">From</span>
-                <span className="price__amount">{pkg.price}</span>
-              </p>
               <ul className="price__includes">
                 {pkg.includes.map(item => (
                   <li key={item}>
@@ -254,7 +250,7 @@ export function Packages() {
           ))}
         </ul>
         <p className="packages__note">
-          Prices are starting points. Your final price is confirmed on the call and fixed in writing before any work starts.
+          Every project is priced on the call and fixed in writing before any work starts.
         </p>
         <div className="section-cta custom-quote">
           <p>Need social media, ads, video or AI tools? Ask for a custom quote.</p>
