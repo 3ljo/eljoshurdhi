@@ -28,7 +28,7 @@ A one-page site for a small digital marketing studio that brings US local busine
    Or switch the domain's nameservers to Vercel's if you prefer Vercel to manage DNS.
 4. Wait until the domain shows **Valid Configuration** in Vercel (minutes, sometimes a few hours). HTTPS is set up automatically.
 5. Tell the site its new address: set `VITE_SITE_URL=https://yourdomain.com` in `.env` and in Vercel → Settings → Environment Variables (Production). Then redeploy. This updates the canonical URL, the link-preview tags, `robots.txt` and `sitemap.xml`.
-6. Optional: in Vercel → Settings → Domains, redirect `eljoshurdhi.vercel.app` to the new domain, so there's only one public address.
+6. `eljoshurdhi.vercel.app` already redirects (308, path kept) to `https://www.eljoshurdhi.com` through `vercel.json`. If the domain changes, update that redirect too.
 7. Add the domain in [Google Search Console](https://search.google.com/search-console) and submit `https://yourdomain.com/sitemap.xml`.
 8. Update the link everywhere else: Google Business Profile, Instagram bio, LinkedIn, Meta ads, email signature.
 

@@ -18,7 +18,7 @@ const ssrDir = path.join(root, 'dist-ssr')
 
 const env = { ...loadEnv('production', root, 'VITE_'), ...process.env }
 const siteUrl = (env.VITE_SITE_URL || '').replace(/\/+$/, '')
-if (!/^https:\/\//.test(siteUrl)) throw new Error('Set VITE_SITE_URL (e.g. https://eljoshurdhi.vercel.app) in .env or the environment.')
+if (!/^https:\/\//.test(siteUrl)) throw new Error('Set VITE_SITE_URL (e.g. https://www.eljoshurdhi.com) in .env or the environment.')
 
 const { render, pages, jsonLd, llmsTxt, heroSrcSet } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href)
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
