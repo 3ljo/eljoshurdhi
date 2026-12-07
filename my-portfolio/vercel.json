@@ -2,6 +2,17 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "eljoshurdhi.vercel.app"
+        }
+      ],
+      "destination": "https://www.eljoshurdhi.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
