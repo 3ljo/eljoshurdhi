@@ -1,9 +1,7 @@
-import { useContext } from 'react'
 import { SectionCta } from '../components/BookCall'
 import { Icon } from '../components/Icons'
+import { Picture } from '../components/Media'
 import Contact from '../components/sections/Contact'
-import { ContactHref } from '../lib/contactHref'
-import { allLandingPages } from '../lib/landingPages'
 import { packages } from '../lib/siteConfig'
 
 // A trade page (/websites-for-salons, ...) or the Google Business Profile
@@ -11,29 +9,36 @@ import { packages } from '../lib/siteConfig'
 // its own FAQ and the contact form, so the call to action stays on the page.
 export default function LandingPage({ page }) {
   const pkg = packages.find(p => p.slug === page.package)
-  const others = allLandingPages.filter(p => p.slug !== page.slug)
-  const contactHref = useContext(ContactHref)
 
   return (
     <main id="main">
       <section className="dept landing-hero" aria-labelledby="landing-title">
-        <div className="wrap">
-          <nav aria-label="Breadcrumb" className="label landing-crumbs">
-            <a href="/">Home</a>
-            <span aria-hidden="true"> / </span>
-            <span aria-current="page">{page.short}</span>
-          </nav>
-          <h1 id="landing-title" className="display d-xl landing-title">
-            {page.h1}
-          </h1>
-          <div className="landing-intro">
-            {page.intro.map((text, i) => (
-              <p key={text} className={i === 0 ? 'lead' : undefined}>
-                {text}
-              </p>
-            ))}
+        <div className="wrap landing-hero__grid">
+          <div>
+            <nav aria-label="Breadcrumb" className="label landing-crumbs">
+              <a href="/">Home</a>
+              <span aria-hidden="true"> / </span>
+              <span aria-current="page">{page.short}</span>
+            </nav>
+            <h1 id="landing-title" className="display d-xl landing-title">
+              {page.h1}
+            </h1>
+            <div className="landing-intro">
+              {page.intro.map((text, i) => (
+                <p key={text} className={i === 0 ? 'lead' : undefined}>
+                  {text}
+                </p>
+              ))}
+            </div>
+            <SectionCta text="Find out what your site would include, in 15 minutes." />
           </div>
-          <SectionCta text="Find out what your site would include, in 15 minutes." />
+          <Picture
+            name={page.image.name}
+            alt={page.image.alt}
+            sizes="(min-width: 900px) 40vw, 100vw"
+            eager
+            className="landing-hero__photo"
+          />
         </div>
       </section>
 
@@ -107,30 +112,6 @@ export default function LandingPage({ page }) {
               </details>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="dept" aria-labelledby="more-title">
-        <div className="wrap">
-          <h2 id="more-title" className="display d-md">
-            More of what I do
-          </h2>
-          <ul className="trades">
-            {others.map(p => (
-              <li key={p.slug}>
-                <a href={`/${p.slug}`}>
-                  {p.short}
-                  <Icon name="arrowRight" />
-                </a>
-              </li>
-            ))}
-            <li>
-              <a href={contactHref} className="trades__any">
-                Any other business
-                <Icon name="arrowRight" />
-              </a>
-            </li>
-          </ul>
         </div>
       </section>
 

@@ -2,12 +2,13 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { images, largest, srcSet } from '../lib/media'
 import { Icon } from './Icons'
 
-// A responsive photo: AVIF, then WebP, then a single fallback file.
+// A responsive photo: AVIF (unless the image has none), then WebP, then a
+// single fallback file.
 export function Picture({ name, sizes, alt, fallback, eager = false, className, imgClassName, style }) {
-  const { w, h } = images[name]
+  const { w, h, avif = true } = images[name]
   return (
     <picture className={className}>
-      <source type="image/avif" srcSet={srcSet(name, 'avif')} sizes={sizes} />
+      {avif && <source type="image/avif" srcSet={srcSet(name, 'avif')} sizes={sizes} />}
       <source type="image/webp" srcSet={srcSet(name, 'webp')} sizes={sizes} />
       <img
         src={fallback ?? largest(name)}

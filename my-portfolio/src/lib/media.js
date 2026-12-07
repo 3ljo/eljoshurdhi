@@ -15,6 +15,24 @@ export const images = {
   posters: { widths: [640, 1024, 1600, 2048], w: 2048, h: 1360 },
   shopper: { widths: [640, 1024, 1600, 2048], w: 2048, h: 1360 },
   laptop: { widths: [560, 900, 1280, 1792], w: 1792, h: 2240 },
+
+  // Free stock photos (CC0, StockSnap via Openverse; no credit needed, see
+  // public/media/img/STOCK-CREDITS.md). WebP only: `avif: false`.
+  'stock-client-local': { widths: [640, 960], w: 960, h: 640, avif: false },
+  'stock-client-ecom': { widths: [640, 960], w: 960, h: 642, avif: false },
+  'stock-client-startup': { widths: [640, 960], w: 960, h: 642, avif: false },
+  'stock-client-personal': { widths: [640, 960], w: 960, h: 640, avif: false },
+  'stock-client-b2b': { widths: [640, 960], w: 960, h: 642, avif: false },
+  'stock-trade-salon': { widths: [640, 960], w: 960, h: 678, avif: false },
+  'stock-trade-barber': { widths: [640, 960], w: 960, h: 640, avif: false },
+  'stock-trade-roofer': { widths: [640, 960], w: 960, h: 642, avif: false },
+  'stock-trade-painter': { widths: [640, 960], w: 960, h: 644, avif: false },
+  'stock-trade-cleaning': { widths: [640, 960], w: 960, h: 640, avif: false },
+  'stock-trade-restaurant': { widths: [640, 960], w: 960, h: 638, avif: false },
+  'stock-trade-gbp': { widths: [640, 960], w: 960, h: 640, avif: false },
+  'stock-pkg-starter': { widths: [640, 960], w: 960, h: 638, avif: false },
+  'stock-pkg-growth': { widths: [640, 960], w: 960, h: 640, avif: false },
+  'stock-pkg-full': { widths: [640, 960], w: 960, h: 794, avif: false },
 }
 
 export const srcSet = (name, ext) =>

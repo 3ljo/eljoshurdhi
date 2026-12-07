@@ -13,6 +13,7 @@
 export const landingPages = [
   {
     slug: 'websites-for-salons',
+    image: { name: 'stock-trade-salon', alt: 'A woman with bright red hair, freshly styled' },
     short: 'Salons',
     service: 'Website design for hair and beauty salons',
     title: 'Websites for Hair & Beauty Salons · Eljo Shurdhi',
@@ -72,6 +73,7 @@ export const landingPages = [
   },
   {
     slug: 'websites-for-barbers',
+    image: { name: 'stock-trade-barber', alt: 'A barber trimming a client’s beard' },
     short: 'Barbers',
     service: 'Website design for barbershops',
     title: 'Websites for Barbershops · Eljo Shurdhi',
@@ -129,6 +131,7 @@ export const landingPages = [
   },
   {
     slug: 'websites-for-roofers',
+    image: { name: 'stock-trade-roofer', alt: 'The roof of a modern house' },
     short: 'Roofers',
     service: 'Website design for roofing companies',
     title: 'Websites for Roofing Companies · Eljo Shurdhi',
@@ -188,6 +191,7 @@ export const landingPages = [
   },
   {
     slug: 'websites-for-painters',
+    image: { name: 'stock-trade-painter', alt: 'A paint roller on a freshly painted wall' },
     short: 'Painters',
     service: 'Website design for painting contractors',
     title: 'Websites for Painting Contractors · Eljo Shurdhi',
@@ -245,6 +249,7 @@ export const landingPages = [
   },
   {
     slug: 'websites-for-cleaning-companies',
+    image: { name: 'stock-trade-cleaning', alt: 'A mop cleaning a floor' },
     short: 'Cleaning companies',
     service: 'Website design for cleaning companies',
     title: 'Websites for Cleaning Companies · Eljo Shurdhi',
@@ -303,6 +308,7 @@ export const landingPages = [
   },
   {
     slug: 'websites-for-restaurants',
+    image: { name: 'stock-trade-restaurant', alt: 'A restaurant table set for dinner' },
     short: 'Restaurants',
     service: 'Website design for restaurants',
     title: 'Websites for Restaurants · Eljo Shurdhi',
@@ -362,6 +368,7 @@ export const landingPages = [
 // page, so it renders with the same layout.
 export const gbpPage = {
   slug: 'google-business-profile-setup',
+  image: { name: 'stock-trade-gbp', alt: 'A hand holding a phone showing a map' },
   short: 'Google Business Profile setup',
   service: 'Google Business Profile setup',
   title: 'Google Business Profile Setup · Eljo Shurdhi',

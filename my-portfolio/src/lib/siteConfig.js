@@ -45,7 +45,6 @@ export const navLinks = [
   { label: 'Work', href: '/#work' },
   { label: 'How it works', href: '/#how-it-works' },
   { label: 'Packages', href: '/#packages' },
-  { label: 'About', href: '/#about' },
   { label: 'FAQ', href: '/#faq' },
 ]
 
@@ -65,7 +64,7 @@ export const services = [
   { slug: 'stores', title: 'Online stores', benefit: 'A shop that takes people from browsing to checkout without friction.', image: { picture: 'shopper', alt: 'A shopper walking out with bags' } },
   {
     slug: 'seo',
-    image: { src: '/media/ads/found.jpg', alt: 'A search bar typing a search, from the Found video ad', pos: '50% 70%' },
+    image: { src: '/media/reels/found.jpg', alt: 'A search bar typing a search, from the Found video ad', pos: '50% 70%' },
     title: 'SEO and Google Business Profile',
     benefit: 'Show up when people search for what you sell, on Google and on the map.',
     href: '/google-business-profile-setup',
@@ -73,11 +72,11 @@ export const services = [
   },
   {
     slug: 'social',
-    image: { src: '/media/ads/next-level.jpg', alt: 'Level up: content that stops the scroll, from the Next Level video ad', pos: '50% 45%' },
+    image: { src: '/media/reels/next-level.jpg', alt: 'Level up: content that stops the scroll, from the Next Level video ad', pos: '50% 45%' },
     title: 'Social media and content',
     benefit: 'Instagram, TikTok and LinkedIn that look sharp and stay active, without you doing the posting.',
   },
-  { slug: 'video', title: 'Video ads and short-form video', benefit: 'Short videos made to stop the scroll and tell people why you.', image: { src: '/media/ads/the-road-real.jpg', alt: 'A man checking his phone, from The Road video ad', pos: '50% 68%' } },
+  { slug: 'video', title: 'Video ads and short-form video', benefit: 'Short videos made to stop the scroll and tell people why you.', image: { src: '/media/reels/the-road-real.jpg', alt: 'A man checking his phone, from The Road video ad', pos: '50% 68%' } },
   { slug: 'ads', title: 'Paid ads', benefit: 'Meta, Google and TikTok ads aimed at the people most likely to buy.', image: { picture: 'denaro', alt: 'A hand reaching into a wallet' } },
   {
     slug: 'ai',
@@ -91,11 +90,11 @@ export const services = [
 // Businesses I help. The trade pages (src/lib/landingPages.js) are listed
 // under this as examples.
 export const clientTypes = [
-  { title: 'Local businesses', description: 'Shops, salons, trades and restaurants that need people nearby to find them and book.' },
-  { title: 'E-commerce brands', description: 'Online stores that need more visitors, and more of them reaching checkout.' },
-  { title: 'Startups', description: 'New products that need a launch site, a clear story and their first customers.' },
-  { title: 'Personal brands', description: 'Coaches, creators and experts who want to look as good online as they are at their work.' },
-  { title: 'B2B companies', description: 'Service and software companies that need a site and content that win the meeting.' },
+  { title: 'Local businesses', image: { name: 'stock-client-local', alt: 'An OPEN sign hanging in a shop door' }, description: 'Shops, salons, trades and restaurants that need people nearby to find them and book.' },
+  { title: 'E-commerce brands', image: { name: 'stock-client-ecom', alt: 'Someone packing an order into a cardboard box' }, description: 'Online stores that need more visitors, and more of them reaching checkout.' },
+  { title: 'Startups', image: { name: 'stock-client-startup', alt: 'A man working on a laptop by a window' }, description: 'New products that need a launch site, a clear story and their first customers.' },
+  { title: 'Personal brands', image: { name: 'stock-client-personal', alt: 'A creator holding a video camera' }, description: 'Coaches, creators and experts who want to look as good online as they are at their work.' },
+  { title: 'B2B companies', image: { name: 'stock-client-b2b', alt: 'A team meeting around a table' }, description: 'Service and software companies that need a site and content that win the meeting.' },
 ]
 
 // Work. `kind: 'concept'` = built on a licensed template to show what's
@@ -103,6 +102,16 @@ export const clientTypes = [
 // project that is live. Do NOT add clients, results or numbers here unless
 // they are real and you can show them.
 export const work = [
+  {
+    slug: 'aquila',
+    kind: 'live',
+    title: 'Aquila Closets',
+    business: 'Custom closets and storage',
+    does: 'A premium site with big photos of the work and a free design consultation up front.',
+    href: 'https://aquila-nine-lemon.vercel.app/',
+    shot: 'aquila',
+    note: 'Designed and built by me.',
+  },
   {
     slug: 'clinic',
     kind: 'concept',
@@ -131,6 +140,116 @@ export const work = [
     does: 'Big photos, rooms and menu up front, and a clear way to book a table or a stay.',
     href: 'https://st.ourhtmldemo.com/new/Grandeur/?storefront=envato-elements',
     shot: 'tpl-grandeur',
+    note: 'Built on a licensed template.',
+  },
+  {
+    slug: 'barbershop',
+    kind: 'concept',
+    title: 'Barbershop site',
+    business: 'Barbershop',
+    does: 'Your cuts, prices and hours, with one clear button to book a chair.',
+    href: 'https://html.dynamiclayers.net/dl/barbershop/index.html?storefront=envato-elements',
+    shot: 'tpl-barbershop',
+    note: 'Built on a licensed template.',
+  },
+  {
+    slug: 'beauty',
+    kind: 'concept',
+    title: 'Beauty salon site',
+    business: 'Hair, nail or beauty salon',
+    does: 'Treatments, prices and opening hours, with booking one tap away.',
+    href: 'https://beautyou-html.axiomthemes.com/?storefront=envato-elements',
+    shot: 'tpl-beautyou',
+    note: 'Built on a licensed template.',
+  },
+  {
+    slug: 'cleaning',
+    kind: 'concept',
+    title: 'Cleaning company site',
+    business: 'Home or office cleaning',
+    does: 'Lists each cleaning service and turns visitors into quote requests.',
+    href: 'https://html.kodesolution.com/2025/cleanify-html/?storefront=envato-elements',
+    shot: 'tpl-cleanify',
+    note: 'Built on a licensed template.',
+  },
+  {
+    slug: 'roofing',
+    kind: 'concept',
+    title: 'Roofing company site',
+    business: 'Roofer',
+    does: 'Repairs and replacements up front, and a button to book an inspection.',
+    href: 'https://html.designingmedia.com/roofora/?storefront=envato-elements',
+    shot: 'tpl-roofora',
+    note: 'Built on a licensed template.',
+  },
+  {
+    slug: 'painting',
+    kind: 'concept',
+    title: 'Painting company site',
+    business: 'Painter or decorator',
+    does: 'Bold photos of finished jobs and a clear way to ask for a quote.',
+    href: 'https://up2client.com/envato/home-rakshak/painting/html/home_image.html?storefront=envato-elements',
+    shot: 'tpl-painting',
+    note: 'Built on a licensed template.',
+  },
+  {
+    slug: 'foodify',
+    kind: 'concept',
+    title: 'Restaurant site',
+    business: 'Restaurant or fast food',
+    does: 'Menu, opening hours and online ordering, right on the first screen.',
+    href: 'https://previewwws.xyz/html/foodify/?storefront=envato-elements',
+    shot: 'tpl-foodify',
+    note: 'Built on a licensed template.',
+  },
+  {
+    slug: 'bruin',
+    kind: 'concept',
+    title: 'Café and coffee shop site',
+    business: 'Café or coffee shop',
+    does: 'A warm, photo-led site with the menu and a button to book a table.',
+    href: 'https://htmldemo.zcubethemes.com/bruin/?storefront=envato-elements',
+    shot: 'tpl-bruin',
+    note: 'Built on a licensed template.',
+  },
+  {
+    slug: 'execoore',
+    kind: 'concept',
+    title: 'Tech company site',
+    business: 'Software or IT company',
+    does: 'Explains what you sell in one line, with quote and free-trial buttons up front.',
+    href: 'https://templates.themekit.dev/execoore/?storefront=envato-elements',
+    shot: 'tpl-execoore',
+    note: 'Built on a licensed template.',
+  },
+  {
+    slug: 'lawyers',
+    kind: 'concept',
+    title: 'Law firm site',
+    business: 'Lawyer or professional firm',
+    does: 'Practice areas, the team and case studies, with an easy way to get in touch.',
+    href: 'https://matchthemes.com/demohtml/lawyers/?storefront=envato-elements',
+    shot: 'tpl-lawyers',
+    note: 'Built on a licensed template.',
+  },
+  {
+    slug: 'agivee',
+    kind: 'concept',
+    title: 'Corporate business site',
+    business: 'Company or consultancy',
+    does: 'A clean company site with products, pricing and a clear way to get started.',
+    href: 'https://www.indonez.com/html-demo/agivee/?storefront=envato-elements',
+    shot: 'tpl-agivee',
+    note: 'Built on a licensed template.',
+  },
+  {
+    slug: 'zubuz',
+    kind: 'concept',
+    title: 'Startup and app site',
+    business: 'Startup, SaaS or fintech',
+    does: 'A bold launch page that sells the app and drives free-trial sign-ups.',
+    href: 'https://zubuz.netlify.app/?storefront=envato-elements',
+    shot: 'tpl-zubuz',
     note: 'Built on a licensed template.',
   },
   {
@@ -166,7 +285,7 @@ export const work = [
 ]
 
 // Video ads Eljo made (30 s, 9:16, voice and music). Files live in
-// public/media/ads as <slug>.mp4 with a <slug>.jpg still. They advertise this
+// public/media/reels as <slug>.mp4 with a <slug>.jpg still. They advertise this
 // studio; they are not client ads, and the Work section says so.
 export const videoAds = [
   { slug: 'next-level', title: 'Next Level', about: 'Real footage, game-style levels: found, trusted, booked.' },
@@ -202,6 +321,7 @@ export const processSteps = [
 export const packages = [
   {
     slug: 'starter',
+    image: { name: 'stock-pkg-starter', alt: 'An open laptop on a desk' },
     name: 'Starter',
     forWho: 'Get online and start taking calls and bookings.',
     price: '$649',
@@ -216,6 +336,7 @@ export const packages = [
   },
   {
     slug: 'growth',
+    image: { name: 'stock-pkg-growth', alt: 'A laptop showing a growth chart, next to a coffee' },
     name: 'Growth',
     forWho: 'Show up on Google when people nearby search for what you do.',
     price: '$1,797',
@@ -230,6 +351,7 @@ export const packages = [
   },
   {
     slug: 'full-launch',
+    image: { name: 'stock-pkg-full', alt: 'Fireworks lighting up the night sky' },
     name: 'Full Launch',
     forWho: 'Website, Google and Instagram, all set up for you.',
     price: '$4,497',
@@ -242,25 +364,6 @@ export const packages = [
     ],
   },
 ]
-
-export const promise = {
-  title: 'Fixed price, in writing',
-  body: 'Before any work starts, you get the price, what’s included and the launch date in writing. If you want to add something later, you see the new price first and say yes or no. No surprise bills.',
-  points: [
-    { title: 'One price, agreed up front', description: 'The number we agree on is the number you pay.' },
-    { title: 'You talk to the person doing the work', description: 'No account managers. You deal with me directly.' },
-  ],
-}
-
-// CONFIRM: check every sentence of the bio is true and how you'd say it.
-export const about = {
-  title: 'Hi, I’m Eljo',
-  paragraphs: [
-    'I run this small digital marketing studio. I build websites and online stores, run social media and ads, make videos and set up AI tools, for any kind of business, anywhere.',
-    'I’ve built online stores, booking tools, launch sites and an AI receptionist. Everything I make has one job: bringing you more customers, sales and bookings.',
-    'When you work with us, you talk to me. I’ll tell you honestly what your business needs, and what it doesn’t.',
-  ],
-}
 
 // CONFIRM: payment terms and call hours are yours to decide. Edit to match
 // how you actually work.
@@ -302,3 +405,14 @@ export const packageOptions = [
   { value: 'custom', label: 'Custom quote: social, ads, video or AI' },
   { value: 'not-sure', label: 'Not sure yet' },
 ]
+
+// The bio. The About section was taken off the page; this text is still used
+// in llms.txt (src/lib/seo.js), the plain summary for AI search tools.
+export const about = {
+  title: 'Hi, I’m Eljo',
+  paragraphs: [
+    'I run this digital marketing studio. I build websites and online stores, run social media and ads, make videos and set up AI tools, for any kind of business, anywhere.',
+    'I’ve built online stores, booking tools, launch sites and an AI receptionist. Everything I make has one job: bringing you more customers, sales and bookings.',
+    'When you work with us, you talk to me. I’ll tell you honestly what your business needs, and what it doesn’t.',
+  ],
+}

@@ -17,7 +17,7 @@ export default function Colophon() {
               Eljo
             </p>
             <p style={{ marginTop: '1.25rem', maxWidth: '34ch', fontWeight: 700, color: 'var(--on-ink-2)' }}>
-              {brand.name}. A small digital marketing studio bringing businesses, local or online, more customers, sales and bookings.
+              {brand.name}. A digital marketing studio bringing businesses, local or online, more customers, sales and bookings.
             </p>
           </div>
           <div>

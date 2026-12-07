@@ -2,7 +2,7 @@ import Colophon from './components/Colophon'
 import RunningHead from './components/RunningHead'
 import Contact from './components/sections/Contact'
 import CoverSpread from './components/sections/CoverSpread'
-import { About, BusinessesIHelp, Faq, FixedPrice, HowItWorks, Packages, Services, Testimonials, Work } from './components/sections/Sections'
+import { BusinessesIHelp, Faq, HowItWorks, Packages, Services, Testimonials, VideoAds, Work } from './components/sections/Sections'
 import { ContactHref } from './lib/contactHref'
 import { landingBySlug } from './lib/landingPages'
 import LandingPage from './pages/LandingPage'
@@ -19,13 +19,12 @@ export default function App({ page = 'home' }) {
     body = (
       <main id="main">
         <CoverSpread />
+        <BusinessesIHelp />
+        <VideoAds />
         <Services />
         <Work />
-        <BusinessesIHelp />
         <HowItWorks />
         <Packages />
-        <FixedPrice />
-        <About />
         <Testimonials />
         <Faq />
         <Contact />

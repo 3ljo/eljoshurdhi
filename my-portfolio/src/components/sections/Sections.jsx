@@ -1,11 +1,9 @@
-import { useContext, useState } from 'react'
-import { ContactHref } from '../../lib/contactHref'
-import { landingPages } from '../../lib/landingPages'
-import { about, clientTypes, faqs, packages, processSteps, promise, services, testimonials, videoAds, work } from '../../lib/siteConfig'
+import { clientTypes, faqs, packages, processSteps, services, testimonials, videoAds, work } from '../../lib/siteConfig'
 import { Browser } from '../Browser'
 import { SectionCta } from '../BookCall'
 import { Icon } from '../Icons'
 import { Picture } from '../Media'
+import { ReelsFeed } from '../Reels'
 
 export function Work() {
   return (
@@ -16,13 +14,13 @@ export function Work() {
             Websites, stores and ads I’ve made
           </h2>
           <p className="lead">
-            Websites and video ads I’ve made. Concepts are built on licensed templates to show what your site could look like. Nothing here is a client project.
+            Websites and video ads I’ve made. Concepts are built on licensed templates to show what your site could look like. Nothing here
+            is a client project.
           </p>
         </div>
         <ul className="templates work">
           {work.map(item => (
             <li key={item.slug} className="template">
-              <span className={`work__tag work__tag--${item.kind}`}>{item.kind === 'concept' ? 'Concept' : 'Live project'}</span>
               <h3>{item.title}</h3>
               <span className="niche">{item.business}</span>
               <p>{item.does}</p>
@@ -40,75 +38,43 @@ export function Work() {
                 rel={item.kind === 'concept' ? 'nofollow noopener noreferrer' : 'noopener noreferrer'}
                 className="text-link work__link"
               >
-                {item.kind === 'concept' ? 'View the concept' : 'Open the live site'}
+                Open the live site
                 <span className="sr-only">: {item.title}, opens in a new tab</span>
                 <Icon name="arrowUpRight" />
               </a>
             </li>
           ))}
         </ul>
-        <h3 id="ads-title" className="display d-lg work__subhead">
-          Video ads
-        </h3>
-        <p className="lead">30-second ads for Instagram, TikTok and Facebook. I made these to advertise my own studio. Yours would show your business.</p>
-        <ul className="ads" aria-labelledby="ads-title">
-          {videoAds.map(ad => (
-            <AdCard key={ad.slug} ad={ad} />
-          ))}
-        </ul>
-        <SectionCta text="Want one like this for your business?" />
       </div>
     </section>
   )
 }
 
-// A vertical ad: the still first, the video (with sound and controls) only
-// after a tap, so nothing heavy loads until someone asks for it.
-function AdCard({ ad }) {
-  const [playing, setPlaying] = useState(false)
+// Video ads: a TikTok-style feed, right after the carousel under the hero.
+export function VideoAds() {
   return (
-    <li className="ad">
-      <div className="ad__frame">
-        {playing ? (
-          <video
-            src={`/media/ads/${ad.slug}.mp4`}
-            poster={`/media/ads/${ad.slug}.jpg`}
-            controls
-            autoPlay
-            playsInline
-            aria-label={`“${ad.title}”, 30-second video ad`}
-          />
-        ) : (
-          <button
-            type="button"
-            className="ad__play"
-            onClick={() => setPlaying(true)}
-            aria-label={`Play “${ad.title}”, a 30-second video ad for Eljo Shurdhi’s studio, with sound`}
-          >
-            <img
-              src={`/media/ads/${ad.slug}.jpg`}
-              alt={`Still from “${ad.title}”, a 30-second vertical video ad`}
-              width="540"
-              height="960"
-              loading="lazy"
-              decoding="async"
-            />
-            <span className="ad__icon" aria-hidden="true">
-              <Icon name="play" strokeWidth={2.4} />
-            </span>
-          </button>
-        )}
+    <section id="video-ads" className="dept" aria-labelledby="reels-title">
+      <div className="wrap">
+        <div className="reels-layout">
+          <div className="reels-intro">
+            <h2 id="reels-title" className="display d-xl">
+              Video ads
+            </h2>
+            <p className="lead">
+              30-second ads for Instagram, TikTok and Facebook. I made these to advertise my own studio. Yours would show your business.
+            </p>
+            <p className="reels-hint">Swipe up on the phone, or use the arrows, to watch the next one.</p>
+            <SectionCta text="Want one like this for your business?" />
+          </div>
+          <ReelsFeed ads={videoAds} />
+        </div>
       </div>
-      <h4>{ad.title}</h4>
-      <p>{ad.about}</p>
-    </li>
+    </section>
   )
 }
 
-// What I do: one card per service, near the top of the page. The cards
-// alternate dark and acid, in a checkerboard on the four-column grid.
-const SERVICE_TONES = ['ink', 'acid', 'ink', 'acid', 'acid', 'ink', 'acid', 'ink']
-const SERVICE_SIZES = '(min-width: 1100px) 22vw, (min-width: 640px) 45vw, 100vw'
+// What I do: one clean row per service, numbered, with a photo on the right.
+const SERVICE_SIZES = '(min-width: 900px) 16rem, 100vw'
 export function Services() {
   return (
     <section id="services" className="dept dept--paper-2" aria-labelledby="services-title">
@@ -119,10 +85,23 @@ export function Services() {
           </h2>
           <p className="lead">Everything a business needs to be found, chosen and paid online. Pick one service or put several together.</p>
         </div>
-        <ul className="services">
+        <ol className="svc-list">
           {services.map((item, i) => (
-            <li key={item.slug} className={`service service--${SERVICE_TONES[i % SERVICE_TONES.length]}`}>
-              <div className="service__media">
+            <li key={item.slug} className="svc">
+              <span className="svc__num" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <div className="svc__body">
+                <h3>{item.title}</h3>
+                <p>{item.benefit}</p>
+                {item.href && (
+                  <a href={item.href} className="text-link">
+                    {item.linkLabel}
+                    <Icon name="arrowRight" />
+                  </a>
+                )}
+              </div>
+              <div className="svc__media">
                 {item.image.picture ? (
                   <Picture name={item.image.picture} alt={item.image.alt} sizes={SERVICE_SIZES} />
                 ) : (
@@ -136,64 +115,56 @@ export function Services() {
                     style={{ objectPosition: item.image.pos }}
                   />
                 )}
-                <span className="service__num" aria-hidden="true">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
               </div>
-              <h3>{item.title}</h3>
-              <p>{item.benefit}</p>
-              {item.href && (
-                <a href={item.href} className="text-link">
-                  {item.linkLabel}
-                  <Icon name="arrowRight" />
-                </a>
-              )}
             </li>
           ))}
-        </ul>
+        </ol>
         <SectionCta text="Not sure what you need? We’ll work it out on the call." />
       </div>
     </section>
   )
 }
 
-// Businesses I help: the kinds of clients, then the trade pages as examples,
-// then a way in for everyone else.
+// Businesses I help: a carousel right under the hero. The cards slide past on
+// their own and stop while a pointer or keyboard focus is on them. The second
+// copy of the cards only makes the loop seamless, so screen readers skip it.
+// With reduced motion it is a plain row you swipe or scroll sideways.
+// Businesses I help: two crossing tape bands under the hero. The black one
+// names the kinds of businesses (with a photo each) and slides left; the acid
+// one behind it lists the services and slides right. The second copy of each
+// list only makes the loop seamless, so screen readers skip it. The service
+// band is decoration (the services are listed in full further down).
 export function BusinessesIHelp() {
-  const contactHref = useContext(ContactHref)
+  const client = (type, i, hidden) => (
+    <li
+      key={type.title + (hidden ? '-copy' : '')}
+      className={`tape__item ${i % 2 ? 'tape__item--outline' : ''}`}
+      aria-hidden={hidden || undefined}
+    >
+      <Picture name={type.image.name} alt={hidden ? '' : type.image.alt} sizes="5rem" className="tape__photo" />
+      <h3>{type.title}</h3>
+    </li>
+  )
+  const serviceWords = services.map(item => item.title.replace(/ and .*/, ''))
   return (
-    <section id="who" className="dept" aria-labelledby="who-title">
-      <div className="wrap">
-        <div className="dept-head">
-          <h2 id="who-title" className="display d-xl">
-            Businesses I help
-          </h2>
-          <p className="lead">Local or online, just starting or already selling. If people find you online, I can help more of them become customers.</p>
-        </div>
-        <ul className="holds clients">
-          {clientTypes.map(type => (
-            <li key={type.title}>
-              <h3>{type.title}</h3>
-              <p>{type.description}</p>
+    <section id="who" className="tapes" aria-labelledby="who-title">
+      <h2 id="who-title" className="sr-only">
+        Businesses I help
+      </h2>
+      <div className="tape tape--acid" aria-hidden="true">
+        <ul className="tape__track tape__track--right">
+          {[...serviceWords, ...serviceWords].map((word, i) => (
+            <li key={word + i} className="tape__word">
+              {word}
+              <span className="tape__slash">/</span>
             </li>
           ))}
         </ul>
-        <h3 className="label trades__label">Examples: websites for local trades</h3>
-        <ul className="trades">
-          {landingPages.map(p => (
-            <li key={p.slug}>
-              <a href={`/${p.slug}`}>
-                {p.short}
-                <Icon name="arrowRight" />
-              </a>
-            </li>
-          ))}
-          <li>
-            <a href={contactHref} className="trades__any">
-              Any other business
-              <Icon name="arrowRight" />
-            </a>
-          </li>
+      </div>
+      <div className="tape tape--ink">
+        <ul className="tape__track">
+          {clientTypes.map((type, i) => client(type, i, false))}
+          {clientTypes.map((type, i) => client(type, i, true))}
         </ul>
       </div>
     </section>
@@ -247,6 +218,12 @@ export function Packages() {
         <ul className="packages">
           {packages.map(pkg => (
             <li key={pkg.slug} className={`package ${pkg.recommended ? 'package--pick' : ''}`}>
+              <Picture
+                name={pkg.image.name}
+                alt={pkg.image.alt}
+                sizes="(min-width: 960px) 30vw, 100vw"
+                className="card-photo package__photo"
+              />
               <p className="label package__kind">Website package</p>
               <div className="package__head">
                 <h3 className="display package__name">{pkg.name}</h3>
@@ -288,63 +265,6 @@ export function Packages() {
   )
 }
 
-export function FixedPrice() {
-  return (
-    <section className="dept dept--ink on-ink" aria-labelledby="promise-title">
-      <div className="wrap dept-head promise">
-        <div>
-          <h2 id="promise-title" className="display d-xl" style={{ color: 'var(--acid)' }}>
-            {promise.title}
-          </h2>
-          <p className="lead" style={{ marginTop: '1.25rem', maxWidth: '46ch', color: 'var(--on-ink)' }}>
-            {promise.body}
-          </p>
-        </div>
-        <ul className="holds" style={{ marginTop: 0, gridTemplateColumns: '1fr' }}>
-          {promise.points.map(point => (
-            <li key={point.title}>
-              <h3>{point.title}</h3>
-              <p>{point.description}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className="wrap">
-        <SectionCta tone="acid" />
-      </div>
-    </section>
-  )
-}
-
-export function About() {
-  return (
-    <section id="about" className="dept" aria-labelledby="about-title">
-      <div className="wrap about">
-        <div className="about__photo">
-          <Picture
-            name="portrait"
-            alt="Eljo Shurdhi, arms crossed, in a black t-shirt"
-            sizes="(min-width: 900px) 34vw, 100vw"
-            style={{ objectPosition: '62% 30%' }}
-          />
-        </div>
-        <div>
-          <h2 id="about-title" className="display d-xl">
-            {about.title}
-          </h2>
-          <div className="about__bio">
-            {about.paragraphs.map(text => (
-              <p key={text}>{text}</p>
-            ))}
-          </div>
-          <SectionCta text="Talk to me directly." />
-        </div>
-      </div>
-    </section>
-  )
-}
-
-// Hidden until there is at least one real testimonial in siteConfig.
 export function Testimonials() {
   if (!testimonials.length) return null
   return (
@@ -397,4 +317,3 @@ export function Faq() {
     </section>
   )
 }
-
