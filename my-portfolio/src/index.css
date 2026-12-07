@@ -2445,3 +2445,64 @@ fieldset[aria-invalid='true'] .choice span {
     aspect-ratio: 16 / 9;
   }
 }
+/* Phones: the work cards are a sideways swipe row, one card at a time with the
+   next one peeking in, instead of a very long stack. */
+@media (max-width: 699px) {
+  .templates.work {
+    display: flex;
+    gap: 1rem;
+    margin-inline: calc(var(--gutter, 1.25rem) * -1);
+    padding-inline: var(--gutter, 1.25rem);
+    padding-bottom: 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter, 1.25rem);
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .templates.work::-webkit-scrollbar {
+    display: none;
+  }
+  .templates.work > .template {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+  }
+  .template p {
+    font-size: 0.95rem;
+  }
+  .work .work__note {
+    margin-bottom: 0.8rem;
+  }
+}
+.work__swipe {
+  display: none;
+}
+@media (max-width: 699px) {
+  .work__swipe {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1.5rem;
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: var(--ink-3);
+  }
+  .work__swipe svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  .templates.work {
+    margin-top: 0.9rem;
+  }
+}
+@media (max-width: 699px) {
+  .work .browser {
+    margin-top: 0;
+  }
+  .templates.work {
+    align-items: flex-start;
+  }
+  .work .work__link {
+    margin-top: 0.75rem;
+  }
+}

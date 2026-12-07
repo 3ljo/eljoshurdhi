@@ -18,6 +18,10 @@ export function Work() {
             is a client project.
           </p>
         </div>
+        <p className="work__swipe" aria-hidden="true">
+          Swipe to see all {work.length}
+          <Icon name="arrowRight" />
+        </p>
         <ul className="templates work">
           {work.map(item => (
             <li key={item.slug} className="template">
