@@ -43,20 +43,21 @@ export const landingPages = [
     includedTitle: 'What your salon website includes',
     included: [
       'A fast, phone-first site with your services, prices and photos',
-      'A Book button on every screen, linked to the booking app you already use, or a simple request form',
-      'A page for each main service, like color, cuts or nails, so Google understands what you offer',
+      'A Book button on every screen, linked to the booking app you already use (booking built into the site is Full Launch)',
+      'Separate pages for your main services (up to 5 on Growth; more on Full Launch), like color, cuts or nails, so Google understands what you offer',
       'Your Google Business Profile filled in with photos, hours and services',
       'Your Instagram bio linking straight to booking',
       'An easy way to ask happy clients for a Google review',
     ],
     package: 'growth',
-    packageWhy: 'Growth fits most salons: a few pages, one for each main service, with Google and Instagram set up to send people to booking.',
+    packageWhy:
+      'Growth fits most salons: up to 5 pages for your main services, your booking app linked everywhere, and Google and Instagram set up to send people to it. Booking built into the site itself is Full Launch.',
     faqTitle: 'Salon website questions',
     faqs: [
       {
         question: 'Can you connect the booking app I already use?',
         answer:
-          'Usually, yes. If your booking app gives you a booking link or a widget, I put it on your site and your Google profile. If you don’t use one yet, we’ll talk through simple options on the call.',
+          'Usually, yes. If your booking app gives you a booking link or a widget, I put it on your site and your Google profile. That’s part of Growth. If you don’t use one yet, booking built into your site comes with Full Launch, and we’ll talk through the options on the call.',
       },
       {
         question: 'I don’t have professional photos. Is that a problem?',
@@ -95,20 +96,20 @@ export const landingPages = [
       {
         title: 'Clients can’t find their barber',
         description:
-          'Regulars want their barber. A short profile for each barber, with photos of their cuts, helps regulars and new faces book the right chair.',
+          'Regulars want their barber. A section showing each barber, with photos of their cuts, helps regulars and new faces book the right chair.',
       },
     ],
     includedTitle: 'What your barbershop website includes',
     included: [
       'A one-page site with your cuts, prices, hours and map',
-      'Tap-to-call and a Book button, linked to your booking app if you use one',
-      'Photos of your cuts up front, and a profile for each barber if you want one',
+      'Tap-to-call and a Book button, linked to the booking app you already use (booking built into the site is Full Launch)',
+      'Photos of your cuts up front, and a section showing each barber, with their own booking link if your app supports it',
       'Your Google Business Profile set up or cleaned up, with the right hours',
       'Connected to your own web address',
     ],
     package: 'starter',
     packageWhy:
-      'Starter fits most shops: one strong page, tap-to-call, booking and a clean Google profile. With several barbers or services to show, Growth gives you more pages.',
+      'Starter fits most shops: one strong page, tap-to-call, your booking app linked and a clean Google profile. With several barbers or services to show, Growth gives you more pages. Booking built into the site itself is Full Launch.',
     faqTitle: 'Barbershop website questions',
     faqs: [
       {
@@ -118,7 +119,7 @@ export const landingPages = [
       },
       {
         question: 'Can each barber have their own booking link?',
-        answer: 'If your booking app supports it, yes. Each barber can get a short profile with their own link.',
+        answer: 'If your booking app supports it, yes. Each barber gets a spot in the barbers section of your page, with their own booking link.',
       },
       {
         question: 'How do I keep my hours up to date?',
@@ -152,12 +153,12 @@ export const landingPages = [
       },
       {
         title: 'Google doesn’t know where you work',
-        description: 'A page for each service and clearly listed service areas help Google show you to people in the towns you actually cover.',
+        description: 'Pages for your main services and clearly listed service areas help Google show you to people in the towns you actually cover.',
       },
     ],
     includedTitle: 'What your roofing website includes',
     included: [
-      'A page for each service: repairs, replacements, inspections, gutters or whatever you do',
+      'Separate pages for your main services (up to 5 on Growth; more on Full Launch): repairs, replacements, inspections, gutters or whatever you do',
       'A quote request form that asks the right questions',
       'Tap-to-call on every page',
       'A gallery of your jobs, with before-and-after photos if you have them',
@@ -166,7 +167,7 @@ export const landingPages = [
     ],
     package: 'growth',
     packageWhy:
-      'Growth fits most roofers: a page for each main service, a gallery of jobs and a Google profile showing the areas you cover. Full Launch adds call tracking, so you can see every call and form message.',
+      'Growth fits most roofers: up to 5 pages for your main services, a gallery of jobs and a Google profile showing the areas you cover. Full Launch adds call tracking, so you can see every call and form message.',
     faqTitle: 'Roofing website questions',
     faqs: [
       {
@@ -217,14 +218,14 @@ export const landingPages = [
     includedTitle: 'What your painting website includes',
     included: [
       'Galleries for interior, exterior and cabinet work, or whatever you do',
-      'A page for each main service',
+      'Separate pages for your main services (up to 5 on Growth; more on Full Launch)',
       'An estimate request form that asks the right questions',
       'Tap-to-call on every page',
       'Your Google Business Profile filled in with photos and services',
       'An easy way to ask happy customers for Google reviews',
     ],
     package: 'growth',
-    packageWhy: 'Growth fits most painters: room for a proper gallery, a page for each service and a Google profile full of your photos.',
+    packageWhy: 'Growth fits most painters: room for a proper gallery, up to 5 pages for your main services and a Google profile full of your photos.',
     faqTitle: 'Painting website questions',
     faqs: [
       {
@@ -238,7 +239,7 @@ export const landingPages = [
       },
       {
         question: 'I do commercial work too. Can the site show both?',
-        answer: 'Yes. Homeowners and property managers want different things, so each gets its own page and its own photos.',
+        answer: 'Yes. Homeowners and property managers want different things, so your commercial work gets its own section, with its own photos, on the same site.',
       },
     ],
   },
@@ -273,7 +274,7 @@ export const landingPages = [
     ],
     includedTitle: 'What your cleaning website includes',
     included: [
-      'A page for each service: regular, deep, move-in/move-out or office cleaning',
+      'Separate pages for your main services (up to 5 on Growth; more on Full Launch): regular, deep, move-in/move-out or office cleaning',
       'A clear checklist of what each clean includes',
       'A quote or booking form that asks the right questions',
       'Your service areas listed clearly',
@@ -281,7 +282,7 @@ export const landingPages = [
       'An easy way to ask happy clients for Google reviews',
     ],
     package: 'growth',
-    packageWhy: 'Growth fits most cleaning companies: a page for each service, clear areas and a Google profile set up for local searches.',
+    packageWhy: 'Growth fits most cleaning companies: up to 5 pages for your main services, clear areas and a Google profile set up for local searches.',
     faqTitle: 'Cleaning company website questions',
     faqs: [
       {
@@ -334,7 +335,7 @@ export const landingPages = [
       'A real, readable menu page instead of a PDF',
       'Your Google Business Profile with menu, photos, hours and booking link',
       'Your Instagram bio and link set up to send people to book or order',
-      'An Instagram profile refresh and a starter set of post designs',
+      'Instagram profile refresh and a starter set of post designs',
     ],
     package: 'full-launch',
     packageWhy:
@@ -390,20 +391,20 @@ export const gbpPage = {
       description: 'Your phone number, website and booking link should be one tap away from the map.',
     },
   ],
-  includedTitle: 'What the setup includes',
+  includedTitle: 'What the setup includes, by package',
   included: [
-    'A new profile created, or your existing one claimed and cleaned up',
-    'Help with Google’s verification step',
-    'The right main and extra categories',
-    'Hours, holiday hours and your address or service areas',
-    'Your services and a clear description in plain language',
-    'Your best photos uploaded',
-    'Links to your website and booking page',
-    'An easy way to ask happy customers for reviews',
+    'Every package: a new profile created, or your existing one claimed and cleaned up',
+    'Every package: help with Google’s verification step',
+    'Every package: the right main and extra categories',
+    'Every package: hours, holiday hours and your address or service areas',
+    'Every package: links to your website and booking page',
+    'Growth and up: your services and a clear description in plain language',
+    'Growth and up: your best photos uploaded',
+    'Growth and up: an easy way to ask happy customers for Google reviews',
   ],
   package: 'starter',
   packageWhy:
-    'Every package includes Google Business Profile setup. Starter is the simplest way in: a one-page website and a profile set up properly. Growth fills the profile in completely, with photos, hours and services.',
+    'Every package includes Google Business Profile setup. Starter sets up or cleans up your profile, next to a one-page website. Growth fills it in completely, with photos, hours and services, and adds an easy way to ask for reviews.',
   faqTitle: 'Google Business Profile questions',
   faqs: [
     {
