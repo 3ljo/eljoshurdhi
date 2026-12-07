@@ -105,7 +105,10 @@ function AdCard({ ad }) {
   )
 }
 
-// What I do: one card per service, near the top of the page.
+// What I do: one card per service, near the top of the page. The cards
+// alternate dark and acid, in a checkerboard on the four-column grid.
+const SERVICE_TONES = ['ink', 'acid', 'ink', 'acid', 'acid', 'ink', 'acid', 'ink']
+const SERVICE_SIZES = '(min-width: 1100px) 22vw, (min-width: 640px) 45vw, 100vw'
 export function Services() {
   return (
     <section id="services" className="dept dept--paper-2" aria-labelledby="services-title">
@@ -118,10 +121,25 @@ export function Services() {
         </div>
         <ul className="services">
           {services.map((item, i) => (
-            <li key={item.slug} className="service">
-              <span className="service__num" aria-hidden="true">
-                {String(i + 1).padStart(2, '0')}
-              </span>
+            <li key={item.slug} className={`service service--${SERVICE_TONES[i % SERVICE_TONES.length]}`}>
+              <div className="service__media">
+                {item.image.picture ? (
+                  <Picture name={item.image.picture} alt={item.image.alt} sizes={SERVICE_SIZES} />
+                ) : (
+                  <img
+                    src={item.image.src}
+                    alt={item.image.alt}
+                    loading="lazy"
+                    decoding="async"
+                    width="640"
+                    height="400"
+                    style={{ objectPosition: item.image.pos }}
+                  />
+                )}
+                <span className="service__num" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+              </div>
               <h3>{item.title}</h3>
               <p>{item.benefit}</p>
               {item.href && (

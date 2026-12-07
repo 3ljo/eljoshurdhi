@@ -57,12 +57,15 @@ export const hero = {
 }
 
 // What I do: one card per service, each with a one-line benefit. `href`
-// links a card to a page that goes deeper on it.
+// links a card to a page that goes deeper on it. `image` is either a photo
+// from src/lib/media.js (`picture`) or a single file (`src`), always our own
+// work: site screenshots, stills from our video ads and studio photos.
 export const services = [
-  { slug: 'websites', title: 'Websites and landing pages', benefit: 'Pages that turn visitors into calls, bookings and sales.' },
-  { slug: 'stores', title: 'Online stores', benefit: 'A shop that takes people from browsing to checkout without friction.' },
+  { slug: 'websites', title: 'Websites and landing pages', benefit: 'Pages that turn visitors into calls, bookings and sales.', image: { src: '/media/shots/eshb-desktop-720.webp', alt: 'The ESHB launch site on a desktop screen', pos: '50% 0%' } },
+  { slug: 'stores', title: 'Online stores', benefit: 'A shop that takes people from browsing to checkout without friction.', image: { picture: 'shopper', alt: 'A shopper walking out with bags' } },
   {
     slug: 'seo',
+    image: { src: '/media/ads/found.jpg', alt: 'A search bar typing a search, from the Found video ad', pos: '50% 70%' },
     title: 'SEO and Google Business Profile',
     benefit: 'Show up when people search for what you sell, on Google and on the map.',
     href: '/google-business-profile-setup',
@@ -70,17 +73,19 @@ export const services = [
   },
   {
     slug: 'social',
+    image: { src: '/media/ads/next-level.jpg', alt: 'Level up: content that stops the scroll, from the Next Level video ad', pos: '50% 45%' },
     title: 'Social media and content',
     benefit: 'Instagram, TikTok and LinkedIn that look sharp and stay active, without you doing the posting.',
   },
-  { slug: 'video', title: 'Video ads and short-form video', benefit: 'Short videos made to stop the scroll and tell people why you.' },
-  { slug: 'ads', title: 'Paid ads', benefit: 'Meta, Google and TikTok ads aimed at the people most likely to buy.' },
+  { slug: 'video', title: 'Video ads and short-form video', benefit: 'Short videos made to stop the scroll and tell people why you.', image: { src: '/media/ads/the-road-real.jpg', alt: 'A man checking his phone, from The Road video ad', pos: '50% 68%' } },
+  { slug: 'ads', title: 'Paid ads', benefit: 'Meta, Google and TikTok ads aimed at the people most likely to buy.', image: { picture: 'denaro', alt: 'A hand reaching into a wallet' } },
   {
     slug: 'ai',
+    image: { picture: 'receptionist', alt: 'A payphone on a graffiti wall, off the hook' },
     title: 'AI tools for businesses',
     benefit: 'AI receptionists, chatbots and automations that answer, follow up and book for you, day and night.',
   },
-  { slug: 'branding', title: 'Branding and design', benefit: 'A look people remember and trust, from your logo to your posts.' },
+  { slug: 'branding', title: 'Branding and design', benefit: 'A look people remember and trust, from your logo to your posts.', image: { picture: 'posters', alt: 'Bold graphic shapes painted on a city wall' } },
 ]
 
 // Businesses I help. The trade pages (src/lib/landingPages.js) are listed
