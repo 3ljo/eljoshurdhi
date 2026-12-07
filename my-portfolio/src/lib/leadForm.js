@@ -6,13 +6,15 @@ import { brand, web3formsKey } from './siteConfig'
 // With a Web3Forms access key (VITE_WEB3FORMS_KEY), the form posts straight
 // to your inbox and the visitor stays on the page. Without one, it falls back
 // to opening the visitor's email app, pre-filled, addressed to brand.email.
+// The visitor can also send the same message on WhatsApp instead.
 // ---------------------------------------------------------------------------
 
-export function validateLead(fields) {
+// channel: 'email' or 'whatsapp'. Email is only required to send by email.
+export function validateLead(fields, channel = 'email') {
   const errors = {}
   if (!fields.name?.trim()) errors.name = 'Enter your name.'
   if (!fields.email?.trim()) {
-    errors.email = 'Enter your email.'
+    if (channel === 'email') errors.email = 'Enter your email.'
   } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email.trim())) {
     errors.email = 'Enter a valid email address.'
   }
@@ -24,13 +26,22 @@ export function validateLead(fields) {
 function summary(fields, packageLabel) {
   return [
     `Name: ${fields.name}`,
-    `Email: ${fields.email}`,
+    `Email: ${fields.email || '-'}`,
     `Phone: ${fields.phone || '-'}`,
     `Business: ${fields.business}`,
     `Package: ${packageLabel || '-'}`,
     '',
     fields.message,
   ].join('\n')
+}
+
+// Opens a WhatsApp chat with the message typed in. Call it straight from the
+// click (no await before it) so browsers don't block the new tab.
+export function sendLeadOnWhatsApp(fields, { packageLabel } = {}) {
+  const text = `Hi Eljo, I'd like a free call.
+
+${summary(fields, packageLabel)}`
+  window.open(`${brand.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener')
 }
 
 // Resolves to 'sent' (delivered), 'handed-off' (email app opened) or throws.

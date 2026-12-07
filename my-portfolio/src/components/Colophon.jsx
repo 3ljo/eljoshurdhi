@@ -16,17 +16,15 @@ export default function Colophon() {
           </div>
           <div>
             <h2>Contact</h2>
-            <ul>
+            <ul className="contact-icons contact-icons--sm">
               <li>
-                <a href={`mailto:${brand.email}`}>
+                <a href={`mailto:${brand.email}`} aria-label="Email" title="Email">
                   <Icon name="mail" />
-                  {brand.email}
                 </a>
               </li>
               <li>
-                <a href={brand.whatsapp} target="_blank" rel="noopener noreferrer">
+                <a href={brand.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp (opens in a new tab)" title="WhatsApp">
                   <BrandIcon name="whatsapp" />
-                  {brand.whatsappLabel}
                 </a>
               </li>
             </ul>

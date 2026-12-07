@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { submitLead, validateLead } from '../../lib/leadForm'
+import { sendLeadOnWhatsApp, submitLead, validateLead } from '../../lib/leadForm'
 import { brand, businessTypes, calendarUrl, packageOptions, socials } from '../../lib/siteConfig'
 import { BrandIcon, Icon } from '../Icons'
 
@@ -54,7 +54,7 @@ const empty = { name: '', email: '', phone: '', business: '', package: '', messa
 
 function ContactForm() {
   const formRef = useRef(null)
-  const [status, setStatus] = useState('idle') // idle | sending | sent | handed-off | error
+  const [status, setStatus] = useState('idle') // idle | sending | sent | error
   const [errors, setErrors] = useState({})
   const [fields, setFields] = useState(empty)
 
@@ -73,18 +73,26 @@ function ContactForm() {
 
   const handleSubmit = async e => {
     e.preventDefault()
-    const validationErrors = validateLead(fields)
+    // Which button sent it: Enter in a field counts as the first one, email.
+    const channel = e.nativeEvent?.submitter?.value === 'whatsapp' ? 'whatsapp' : 'email'
+    const validationErrors = validateLead(fields, channel)
     flushSync(() => setErrors(validationErrors))
     const firstInvalid = Object.keys(fields).find(key => validationErrors[key])
     if (firstInvalid) {
       formRef.current?.querySelector(`[name="${firstInvalid}"]`)?.focus()
       return
     }
+    const packageLabel = packageOptions.find(o => o.value === fields.package)?.label
+    if (channel === 'whatsapp') {
+      sendLeadOnWhatsApp(fields, { packageLabel })
+      setStatus('idle')
+      return
+    }
     setStatus('sending')
     try {
-      const packageLabel = packageOptions.find(o => o.value === fields.package)?.label
       const result = await submitLead(fields, { packageLabel })
-      setStatus(result)
+      // Handing off to the email app needs no message on the page.
+      setStatus(result === 'handed-off' ? 'idle' : result)
       if (result === 'sent') setFields(empty)
     } catch {
       setStatus('error')
@@ -96,8 +104,12 @@ function ContactForm() {
       <div className="reply__form" role="status">
         <h3 className="display d-md">Thanks. Your message is in.</h3>
         <p style={{ marginTop: '0.75rem', fontWeight: 700 }}>
-          We’ll reply by email to set up your free call. Anything urgent? Email{' '}
-          <a href={`mailto:${brand.email}`}>{brand.email}</a>.
+          We’ll reply by email to set up your free call. Anything urgent?{' '}
+          <a href={`mailto:${brand.email}`}>Email me</a> or{' '}
+          <a href={brand.whatsapp} target="_blank" rel="noopener noreferrer">
+            message me on WhatsApp
+          </a>
+          .
         </p>
       </div>
     )
@@ -108,7 +120,7 @@ function ContactForm() {
       <h3 id="form-title" className="display d-md">
         Send a message
       </h3>
-      <p style={{ marginTop: '0.5rem', fontWeight: 700, maxWidth: '48ch' }}>Takes a minute. We’ll reply by email to set up your free call.</p>
+      <p style={{ marginTop: '0.5rem', fontWeight: 700, maxWidth: '48ch' }}>Takes a minute. Send it by email or WhatsApp and we’ll set up your free call.</p>
       <div className="form-grid">
         <div className="form-row">
           <TextField label="Name" name="name" autoComplete="name" value={fields.name} onChange={update('name')} error={errors.name} />
@@ -148,19 +160,20 @@ function ContactForm() {
         <input type="checkbox" name="botcheck" className="sr-only" tabIndex={-1} aria-hidden="true" checked={fields.botcheck} onChange={update('botcheck')} />
       </div>
 
-      <button type="submit" className="btn btn-lg" style={{ width: '100%', marginTop: '2rem', whiteSpace: 'normal' }} disabled={status === 'sending'}>
-        {status === 'sending' ? 'Sending…' : 'Send message'}
-        {status !== 'sending' && <Icon name="arrowRight" className="btn-arrow" />}
-      </button>
+      <div className="send-choice">
+        <button type="submit" name="channel" value="email" className="btn btn-lg" disabled={status === 'sending'}>
+          <Icon name="mail" />
+          {status === 'sending' ? 'Sending…' : 'Send by email'}
+        </button>
+        <button type="submit" name="channel" value="whatsapp" className="btn btn-lg btn-whatsapp" disabled={status === 'sending'}>
+          <BrandIcon name="whatsapp" />
+          Send on WhatsApp
+        </button>
+      </div>
       <p className="form-status" aria-live="polite">
-        {status === 'handed-off' && (
-          <>
-            Your email app should open with everything filled in. Nothing opened? Email <a href={`mailto:${brand.email}`}>{brand.email}</a>.
-          </>
-        )}
         {status === 'error' && (
           <>
-            Sorry, that didn’t go through. Please email <a href={`mailto:${brand.email}`}>{brand.email}</a> or{' '}
+            Sorry, that didn’t go through. Please <a href={`mailto:${brand.email}`}>email me</a> or{' '}
             <a href={brand.whatsapp} target="_blank" rel="noopener noreferrer">
               message us on WhatsApp
             </a>
@@ -193,35 +206,21 @@ export default function Contact() {
           <p className="label" style={{ color: 'var(--on-ink-2)', marginBottom: '0.5rem' }}>
             Or reach me directly
           </p>
-          <ul className="reply__lines">
+          <ul className="contact-icons">
             <li>
-              <a href={`mailto:${brand.email}`}>
-                <span>
-                  <Icon name="mail" />
-                  <span>{brand.email}</span>
-                </span>
-                <Icon name="arrowUpRight" />
+              <a href={`mailto:${brand.email}`} aria-label="Email" title="Email">
+                <Icon name="mail" />
               </a>
             </li>
             <li>
-              <a href={brand.whatsapp} target="_blank" rel="noopener noreferrer">
-                <span>
-                  <BrandIcon name="whatsapp" />
-                  <span>
-                    WhatsApp <span className="nowrap">{brand.whatsappLabel}</span>
-                  </span>
-                </span>
-                <Icon name="arrowUpRight" />
+              <a href={brand.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp (opens in a new tab)" title="WhatsApp">
+                <BrandIcon name="whatsapp" />
               </a>
             </li>
             {socials.instagram && (
               <li>
-                <a href={socials.instagram} target="_blank" rel="noopener noreferrer">
-                  <span>
-                    <BrandIcon name="instagram" />
-                    Instagram
-                  </span>
-                  <Icon name="arrowUpRight" />
+                <a href={socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)" title="Instagram">
+                  <BrandIcon name="instagram" />
                 </a>
               </li>
             )}
