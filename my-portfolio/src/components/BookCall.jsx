@@ -27,7 +27,7 @@ export function SectionCta({ text, tone = 'ink' }) {
   return (
     <div className="section-cta">
       {text && <p>{text}</p>}
-      <BookCall className={`btn btn-lg ${tone === 'acid' ? 'btn-acid' : ''}`} />
+      <BookCall className={`btn btn-lg ${tone === 'light' ? 'btn-light' : ''}`} />
     </div>
   )
 }

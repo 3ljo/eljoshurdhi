@@ -42,3 +42,7 @@ export const largest = name => {
   const { widths } = images[name]
   return `/media/img/${name}-${widths[widths.length - 1]}.webp`
 }
+
+// The studio photos (Eljo in the leather chair), in public/media/studio as
+// <name>-<width>.webp, all 1520x2688 at full size.
+export const studioSrcSet = name => [640, 960, 1520].map(w => `/media/studio/${name}-${w}.webp ${w}w`).join(', ')

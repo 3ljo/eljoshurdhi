@@ -36,7 +36,7 @@ const anton = fs.readdirSync(path.join(dist, 'assets')).find(f => /^anton-latin-
 if (!anton) throw new Error('Could not find the Anton font file in dist/assets.')
 const fontPreload = `<link rel="preload" href="/assets/${anton}" as="font" type="font/woff2" crossorigin />`
 // The home page's hero photo is the largest thing on screen on load.
-const heroPreload = `<link rel="preload" as="image" type="image/avif" imagesrcset="${heroSrcSet}" imagesizes="(min-width: 1024px) 50vw, 100vw" fetchpriority="high" />`
+const heroPreload = `<link rel="preload" as="image" type="image/webp" imagesrcset="${heroSrcSet}" imagesizes="(min-width: 1024px) 42vw, 100vw" fetchpriority="high" />`
 
 const setMeta = (html, attr, key, value) => {
   const re = new RegExp(`(<meta ${attr}="${key}" content=")[^"]*(")`)

@@ -1,42 +1,57 @@
-import { Fragment } from 'react'
-import { hero } from '../../lib/siteConfig'
+import { hero, socials } from '../../lib/siteConfig'
 import BookCall from '../BookCall'
-import { LoopVideo, Picture } from '../Media'
+import { Icon } from '../Icons'
+import { studioSrcSet } from '../../lib/media'
 
-// The hero: the portrait on the left; on the right the headline, one line
-// on what we do, and one button. Everything else lives further down.
+// The hero is the studio: the same warm grey wall as the photo, so Eljo sits
+// in the page rather than in a box. Headline left, photo right; on phones the
+// photo follows the copy and fades up into the wall.
+const PHOTO = 'hero'
+
 export default function CoverSpread() {
   return (
-    <section className="spread" aria-labelledby="cover-title">
-      <div className="cover-left">
-        <Picture
-          name="portrait"
-          eager
-          sizes="(min-width: 1024px) 50vw, 100vw"
-          alt="Eljo Shurdhi in a black t-shirt, arms crossed, in front of a graffiti wall"
-        />
-        <LoopVideo name="portrait" label="the moving portrait" toggleStyle={{ right: '1rem', bottom: '1rem' }} />
-        <p className="masthead" aria-hidden="true">
-          <span>Eljo</span>
-        </p>
-      </div>
-
-      <div className="cover-right">
-        <h1 id="cover-title" className="cover-title">
-          {hero.headline.map((line, i) => (
-            <Fragment key={line}>
-              {i > 0 && ' '}
-              <span className="line">
-                <span>{line}</span>
+    <section className="hero" aria-labelledby="cover-title">
+      <div className="hero__inner">
+        <div className="hero__copy">
+          <p className="eyebrow">Eljo Digitals · Digital marketing studio</p>
+          <h1 id="cover-title" className="hero__title">
+            {hero.headline.map(line => (
+              <span key={line} className="line">
+                {line}
               </span>
-            </Fragment>
-          ))}
-        </h1>
-        <p className="cover-sub">{hero.subline}</p>
-
-        <div className="cover-actions">
-          <BookCall className="btn btn-block cover-cta" />
+            ))}
+          </h1>
+          <p className="hero__sub">{hero.subline}</p>
+          <div className="hero__actions">
+            <BookCall className="btn btn-lg" />
+            {socials.instagram && (
+              <a className="btn btn-lg btn-line" href={socials.instagram} target="_blank" rel="noopener noreferrer">
+                DM “START” on Instagram
+                <span className="sr-only"> (opens in a new tab)</span>
+                <Icon name="arrowUpRight" className="btn-arrow" strokeWidth={2.4} />
+              </a>
+            )}
+          </div>
+          <ul className="hero__tags" aria-label="What we do">
+            <li>Websites</li>
+            <li>Social media</li>
+            <li>Ads</li>
+            <li>Automation</li>
+          </ul>
         </div>
+
+        <figure className="hero__photo">
+          <img
+            src={`/media/studio/${PHOTO}-1520.webp`}
+            srcSet={studioSrcSet(PHOTO)}
+            sizes="(min-width: 1024px) 42vw, 100vw"
+            alt="Eljo Shurdhi sitting in a brown leather chair in a grey studio"
+            width="1520"
+            height="2688"
+            fetchPriority="high"
+            decoding="async"
+          />
+        </figure>
       </div>
     </section>
   )

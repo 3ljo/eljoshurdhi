@@ -2,6 +2,7 @@ import { SectionCta } from '../components/BookCall'
 import { Icon } from '../components/Icons'
 import { Picture } from '../components/Media'
 import Contact from '../components/sections/Contact'
+import { Faq } from '../components/sections/Sections'
 import { packages } from '../lib/siteConfig'
 
 // A trade page (/websites-for-salons, ...) or the Google Business Profile
@@ -12,10 +13,10 @@ export default function LandingPage({ page }) {
 
   return (
     <main id="main">
-      <section className="dept landing-hero" aria-labelledby="landing-title">
+      <section className="sec sec--studio landing-hero" aria-labelledby="landing-title">
         <div className="wrap landing-hero__grid">
           <div>
-            <nav aria-label="Breadcrumb" className="label landing-crumbs">
+            <nav aria-label="Breadcrumb" className="eyebrow landing-crumbs">
               <a href="/">Home</a>
               <span aria-hidden="true"> / </span>
               <span aria-current="page">{page.short}</span>
@@ -42,12 +43,12 @@ export default function LandingPage({ page }) {
         </div>
       </section>
 
-      <section className="dept dept--paper-2" aria-labelledby="problems-title">
+      <section className="sec sec--bone" aria-labelledby="problems-title">
         <div className="wrap">
           <h2 id="problems-title" className="display d-lg">
             {page.problemsTitle}
           </h2>
-          <ul className="holds landing-problems">
+          <ul className="quotes landing-problems">
             {page.problems.map(item => (
               <li key={item.title}>
                 <h3>{item.title}</h3>
@@ -58,13 +59,13 @@ export default function LandingPage({ page }) {
         </div>
       </section>
 
-      <section className="dept" aria-labelledby="included-title">
+      <section className="sec sec--sand" aria-labelledby="included-title">
         <div className="wrap landing-included">
           <div>
             <h2 id="included-title" className="display d-lg">
               {page.includedTitle}
             </h2>
-            <ul className="price__includes landing-list">
+            <ul className="ticks landing-list">
               {page.included.map(item => (
                 <li key={item}>
                   <Icon name="tick" strokeWidth={2.6} />
@@ -74,10 +75,10 @@ export default function LandingPage({ page }) {
             </ul>
           </div>
           {pkg && (
-            <div className="package package--pick landing-package">
+            <div className="package package--pick on-ink landing-package">
               <div className="package__head">
                 <p className="display package__name">{pkg.name}</p>
-                <span className="price__tag">Best fit</span>
+                <span className="tag">Best fit</span>
               </div>
               <p className="package__for">{page.packageWhy}</p>
               <a href="/#packages" className="text-link">
@@ -92,24 +93,7 @@ export default function LandingPage({ page }) {
         </div>
       </section>
 
-      <section className="dept dept--paper-2" aria-labelledby="landing-faq-title">
-        <div className="wrap">
-          <h2 id="landing-faq-title" className="display d-lg">
-            {page.faqTitle}
-          </h2>
-          <div className="faq">
-            {page.faqs.map(item => (
-              <details key={item.question}>
-                <summary>
-                  <span>{item.question}</span>
-                  <Icon name="close" className="faq__icon" strokeWidth={2.4} />
-                </summary>
-                <p>{item.answer}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Faq items={page.faqs} title={page.faqTitle} id="landing-faq" />
 
       <Contact />
     </main>

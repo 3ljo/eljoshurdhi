@@ -13,7 +13,7 @@ export default function NotFound() {
           Old or mistyped link. Everything is on the home page.
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem 1.75rem', alignItems: 'center', marginTop: '2rem' }}>
-          <a href="/" className="btn btn-acid btn-lg">
+          <a href="/" className="btn btn-light btn-lg">
             Go to the home page
             <Icon name="arrowRight" className="btn-arrow" />
           </a>

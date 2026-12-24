@@ -1,5 +1,4 @@
-import { useContext, useEffect, useRef, useState } from 'react'
-import { ContactHref } from '../lib/contactHref'
+import { useEffect, useRef, useState } from 'react'
 import { Icon } from './Icons'
 
 // Small extra strokes for the feed's controls, in the same 24x24 style.
@@ -8,13 +7,12 @@ const PATH = {
   down: 'M6 9l6 6 6-6',
   soundOn: 'M4 9v6h4l5 4V5L8 9H4zM16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12',
   soundOff: 'M4 9v6h4l5 4V5L8 9H4zM17 9.5l5 5M22 9.5l-5 5',
-  heart: 'M12 20s-7.5-4.6-9.2-9.3C1.6 7.4 3.6 4 7 4c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.4 3.4 4.2 6.7C19.5 15.4 12 20 12 20z',
 }
-function Stroke({ d, filled = false }) {
+function Stroke({ d }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      fill={filled ? 'currentColor' : 'none'}
+      fill="none"
       stroke="currentColor"
       strokeWidth="2"
       strokeLinecap="round"
@@ -29,20 +27,18 @@ function Stroke({ d, filled = false }) {
 const motionAllowed = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: no-preference)').matches && !navigator.connection?.saveData
 
-// The video ads as a vertical feed in a phone, like TikTok or Reels: one ad
-// fills the screen, swipe (or scroll, or the arrows) for the next. The ad on
-// screen plays muted on its own; tap it to pause, use the speaker for sound.
+// The video ads as a vertical feed in an iPhone: one ad fills the screen,
+// swipe (or scroll, or the arrows) for the next. The ad on screen plays muted
+// on its own; tap it to pause, use the speaker next to the phone for sound.
+// Nothing sits on top of the video.
 // Videos only load when their slide is on screen or next to it.
 export function ReelsFeed({ ads }) {
-  const contactHref = useContext(ContactHref)
   const feedRef = useRef(null)
   const videoRefs = useRef([])
   const [active, setActive] = useState(0)
   const [inView, setInView] = useState(false)
   const [muted, setMuted] = useState(true)
   const [paused, setPaused] = useState(false)
-  const [progress, setProgress] = useState(0)
-  const [liked, setLiked] = useState({})
 
   // Which slide fills the phone.
   useEffect(() => {
@@ -55,7 +51,6 @@ export function ReelsFeed({ ads }) {
           // A new slide starts fresh.
           setActive(Number(entry.target.dataset.index))
           setPaused(!motionAllowed())
-          setProgress(0)
         })
       },
       { root: feed, threshold: 0.6 },
@@ -99,9 +94,18 @@ export function ReelsFeed({ ads }) {
   return (
     <div className="reels-stage">
       <div className="reels-phone">
-        <div className="reels-phone__top" aria-hidden="true">
-          <span>Following</span>
-          <b>For You</b>
+        <span className="reels-phone__btn reels-phone__btn--action" aria-hidden="true" />
+        <span className="reels-phone__btn reels-phone__btn--up" aria-hidden="true" />
+        <span className="reels-phone__btn reels-phone__btn--down" aria-hidden="true" />
+        <span className="reels-phone__btn reels-phone__btn--side" aria-hidden="true" />
+        <div className="reels-screen">
+        <div className="reels-status" aria-hidden="true">
+          <span>9:41</span>
+          <i className="reels-status__island" />
+          <span className="reels-status__icons">
+            <b className="reels-status__signal" />
+            <b className="reels-status__battery" />
+          </span>
         </div>
         <div
           ref={feedRef}
@@ -134,7 +138,6 @@ export function ReelsFeed({ ads }) {
                   muted
                   preload={i === active ? 'auto' : 'none'}
                   aria-label={`“${ad.title}”, 30-second video ad for Eljo Shurdhi’s studio`}
-                  onTimeUpdate={e => i === active && setProgress(e.currentTarget.currentTime / (e.currentTarget.duration || 30))}
                 />
                 <button
                   type="button"
@@ -149,44 +152,11 @@ export function ReelsFeed({ ads }) {
                   )}
                 </button>
 
-                <div className="reels-rail">
-                  <span className="reels-rail__avatar" aria-hidden="true">
-                    E
-                  </span>
-                  <button
-                    type="button"
-                    className={`reels-rail__btn ${liked[ad.slug] ? 'is-on' : ''}`}
-                    onClick={() => setLiked(l => ({ ...l, [ad.slug]: !l[ad.slug] }))}
-                    aria-pressed={!!liked[ad.slug]}
-                    aria-label={`Like ${ad.title}`}
-                  >
-                    <Stroke d={PATH.heart} filled={!!liked[ad.slug]} />
-                  </button>
-                  <button
-                    type="button"
-                    className="reels-rail__btn"
-                    onClick={() => setMuted(m => !m)}
-                    aria-pressed={!muted}
-                    aria-label={muted ? 'Turn sound on' : 'Turn sound off'}
-                  >
-                    <Stroke d={muted ? PATH.soundOff : PATH.soundOn} />
-                  </button>
-                  <a href={contactHref} className="reels-rail__btn reels-rail__btn--cta" aria-label="Get a video ad like this">
-                    <Icon name="arrowUpRight" strokeWidth={2.4} />
-                  </a>
-                </div>
-
-                <div className="reels-caption">
-                  <p className="reels-caption__user">@eljoshurdhi</p>
-                  <h4>{ad.title}</h4>
-                  <p>{ad.about}</p>
-                </div>
               </article>
             )
           })}
         </div>
-        <div className="reels-progress" aria-hidden="true">
-          <i style={{ transform: `scaleX(${progress})` }} />
+        <i className="reels-home" aria-hidden="true" />
         </div>
       </div>
 
@@ -211,6 +181,15 @@ export function ReelsFeed({ ads }) {
           aria-label="Next video"
         >
           <Stroke d={PATH.down} />
+        </button>
+        <button
+          type="button"
+          className="reels-nav__btn reels-nav__btn--sound"
+          onClick={() => setMuted(m => !m)}
+          aria-pressed={!muted}
+          aria-label={muted ? 'Turn sound on' : 'Turn sound off'}
+        >
+          <Stroke d={muted ? PATH.soundOff : PATH.soundOn} />
         </button>
       </div>
     </div>

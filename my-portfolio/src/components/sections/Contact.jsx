@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom'
 import { sendLeadOnWhatsApp, submitLead, validateLead } from '../../lib/leadForm'
 import { brand, businessTypes, calendarUrl, packageOptions, socials } from '../../lib/siteConfig'
 import { BrandIcon, Icon } from '../Icons'
+import { studioSrcSet } from '../../lib/media'
 
 function TextField({ label, error, multiline = false, hint, ...props }) {
   const id = useId()
@@ -189,42 +190,52 @@ export default function Contact() {
   return (
     <section id="contact" className="reply" aria-labelledby="contact-title">
       <div className="reply__side on-ink">
-        <h2 id="contact-title" className="display d-xl">
-          Book a free 15-min call
-        </h2>
-        <p className="lead" style={{ color: 'var(--on-ink-2)' }}>
-          Tell us about your business. We’ll tell you honestly what would bring you more customers. No pressure, no obligation.
-        </p>
-        {calendarUrl && (
-          <a href={calendarUrl} target="_blank" rel="noopener noreferrer" className="btn btn-acid btn-lg" style={{ alignSelf: 'start' }}>
-            Pick a time
-            <span className="sr-only"> (opens in a new tab)</span>
-            <Icon name="arrowUpRight" className="btn-arrow" />
-          </a>
-        )}
-        <div>
-          <p className="label" style={{ color: 'var(--on-ink-2)', marginBottom: '0.5rem' }}>
-            Or reach me directly
-          </p>
-          <ul className="contact-icons">
-            <li>
-              <a href={`mailto:${brand.email}`} aria-label="Email" title="Email">
-                <Icon name="mail" />
-              </a>
-            </li>
-            <li>
-              <a href={brand.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp (opens in a new tab)" title="WhatsApp">
-                <BrandIcon name="whatsapp" />
-              </a>
-            </li>
-            {socials.instagram && (
+        <img
+          className="reply__photo"
+          src="/media/studio/phone-960.webp"
+          srcSet={studioSrcSet('phone')}
+          sizes="(min-width: 1024px) 40vw, 100vw"
+          alt="Eljo holding up a phone with a START message on Instagram"
+          width="1520"
+          height="2688"
+          loading="lazy"
+          decoding="async"
+        />
+        <div className="reply__copy">
+          <p className="eyebrow">Contact</p>
+          <h2 id="contact-title" className="display d-xl">
+            Book a free 15-min call
+          </h2>
+          <p className="lead">Tell us about your business. We’ll tell you honestly what would bring you more customers. No pressure, no obligation.</p>
+          {calendarUrl && (
+            <a href={calendarUrl} target="_blank" rel="noopener noreferrer" className="btn btn-light btn-lg" style={{ alignSelf: 'start' }}>
+              Pick a time
+              <span className="sr-only"> (opens in a new tab)</span>
+              <Icon name="arrowUpRight" className="btn-arrow" />
+            </a>
+          )}
+          <div>
+            <p className="label">Or reach me directly</p>
+            <ul className="contact-icons">
               <li>
-                <a href={socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)" title="Instagram">
-                  <BrandIcon name="instagram" />
+                <a href={`mailto:${brand.email}`} aria-label="Email" title="Email">
+                  <Icon name="mail" />
                 </a>
               </li>
-            )}
-          </ul>
+              <li>
+                <a href={brand.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp (opens in a new tab)" title="WhatsApp">
+                  <BrandIcon name="whatsapp" />
+                </a>
+              </li>
+              {socials.instagram && (
+                <li>
+                  <a href={socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)" title="Instagram">
+                    <BrandIcon name="instagram" />
+                  </a>
+                </li>
+              )}
+            </ul>
+          </div>
         </div>
       </div>
       <div className="reply__card">

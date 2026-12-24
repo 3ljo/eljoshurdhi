@@ -4,6 +4,7 @@ import { focusSection } from '../lib/focusSection'
 import { ContactHref } from '../lib/contactHref'
 import BookCall from './BookCall'
 import { Icon } from './Icons'
+import Logo from './Logo'
 
 // The sticky header: the name on the left, sections and the one call to
 // action on the right. It never hides, so "Book a free 15-min call" is always
@@ -87,8 +88,8 @@ export default function RunningHead() {
     <>
       <header className="runhead" data-scrolled={scrolled}>
         <nav className="runhead__bar" aria-label="Main">
-          <a href="/" className="runhead__title" aria-label="Eljo Shurdhi, home">
-            <span>Eljo</span>
+          <a href="/" className="runhead__title" aria-label="Eljo Digitals, home">
+            <Logo />
           </a>
 
           <div className="runhead__nav">

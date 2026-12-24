@@ -34,7 +34,7 @@ export const web3formsKey = import.meta.env.VITE_WEB3FORMS_KEY ?? ''
 // PLACEHOLDER social links. Leave a link empty ('') and it is simply not
 // shown anywhere on the site.
 export const socials = {
-  instagram: '', // PLACEHOLDER: e.g. 'https://www.instagram.com/your-handle/'
+  instagram: 'https://www.instagram.com/eljo.digitals/',
   linkedin: 'https://www.linkedin.com/in/eljo-shurdhi-6580111bb/', // PLACEHOLDER: swap for a company page if you make one
 }
 
@@ -51,8 +51,8 @@ export const navLinks = [
 export const hero = {
   // One line per array item; the headline is set line by line. Keep each
   // line to about 16 characters so it fits a phone screen.
-  headline: ['Your next', 'customers are', 'online right now.', 'We make sure', 'they choose you.'],
-  subline: 'Websites, social media, ads, video and AI tools that bring any business more customers, sales and bookings.',
+  headline: ['Your competitor', 'isn’t better.', 'They just look', 'better online.'],
+  subline: 'Websites, social media, ads and automation, built as one system that brings you customers.',
 }
 
 // What I do: one card per service, each with a one-line benefit. `href`
@@ -60,11 +60,11 @@ export const hero = {
 // from src/lib/media.js (`picture`) or a single file (`src`), always our own
 // work: site screenshots, stills from our video ads and studio photos.
 export const services = [
-  { slug: 'websites', title: 'Websites and landing pages', benefit: 'Pages that turn visitors into calls, bookings and sales.', image: { src: '/media/shots/eshb-desktop-720.webp', alt: 'The ESHB launch site on a desktop screen', pos: '50% 0%' } },
-  { slug: 'stores', title: 'Online stores', benefit: 'A shop that takes people from browsing to checkout without friction.', image: { picture: 'shopper', alt: 'A shopper walking out with bags' } },
+  { slug: 'websites', title: 'Websites and landing pages', benefit: 'Pages that turn visitors into calls, bookings and sales.', image: { picture: 'stock-client-startup', alt: 'A man working on a laptop by a window' } },
+  { slug: 'stores', title: 'Online stores', benefit: 'A shop that takes people from browsing to checkout without friction.', image: { picture: 'stock-client-ecom', alt: 'Someone packing an order into a box' } },
   {
     slug: 'seo',
-    image: { src: '/media/reels/found.jpg', alt: 'A search bar typing a search, from the Found video ad', pos: '50% 70%' },
+    image: { picture: 'stock-client-local', alt: 'An OPEN sign hanging in a shop door' },
     title: 'SEO and Google Business Profile',
     benefit: 'Show up when people search for what you sell, on Google and on the map.',
     href: '/google-business-profile-setup',
@@ -76,15 +76,15 @@ export const services = [
     title: 'Social media and content',
     benefit: 'Instagram, TikTok and LinkedIn that look sharp and stay active, without you doing the posting.',
   },
-  { slug: 'video', title: 'Video ads and short-form video', benefit: 'Short videos made to stop the scroll and tell people why you.', image: { src: '/media/reels/the-road-real.jpg', alt: 'A man checking his phone, from The Road video ad', pos: '50% 68%' } },
-  { slug: 'ads', title: 'Paid ads', benefit: 'Meta, Google and TikTok ads aimed at the people most likely to buy.', image: { picture: 'denaro', alt: 'A hand reaching into a wallet' } },
+  { slug: 'video', title: 'Video ads and short-form video', benefit: 'Short videos made to stop the scroll and tell people why you.', image: { picture: 'stock-client-personal', alt: 'A woman filming with a video camera' } },
+  { slug: 'ads', title: 'Paid ads', benefit: 'Meta, Google and TikTok ads aimed at the people most likely to buy.', image: { src: '/media/reels/the-road-real.jpg', alt: 'A man checking his phone, from The Road video ad', pos: '50% 68%' } },
   {
     slug: 'ai',
-    image: { picture: 'receptionist', alt: 'A payphone on a graffiti wall, off the hook' },
+    image: { picture: 'stock-client-b2b', alt: 'A team around a table with laptops' },
     title: 'AI tools for businesses',
     benefit: 'AI receptionists, chatbots and automations that answer, follow up and book for you, day and night.',
   },
-  { slug: 'branding', title: 'Branding and design', benefit: 'A look people remember and trust, from your logo to your posts.', image: { picture: 'posters', alt: 'Bold graphic shapes painted on a city wall' } },
+  { slug: 'branding', title: 'Branding and design', benefit: 'A look people remember and trust, from your logo to your posts.', image: { picture: 'cvclimber', alt: 'Sneakers climbing colourful graffiti stairs' } },
 ]
 
 // Businesses I help. The trade pages (src/lib/landingPages.js) are listed
@@ -288,6 +288,7 @@ export const work = [
 // public/media/reels as <slug>.mp4 with a <slug>.jpg still. They advertise this
 // studio; they are not client ads, and the Work section says so.
 export const videoAds = [
+  { slug: 'eljo-ad', title: 'Look Better Online', about: 'Your competitor isn’t better than you. They just look better online.' },
   { slug: 'next-level', title: 'Next Level', about: 'Real footage, game-style levels: found, trusted, booked.' },
   { slug: 'the-road-real', title: 'The Road', about: 'Real footage: the road a customer takes, from Google to booked.' },
   { slug: 'the-road', title: 'The Road (motion)', about: 'The same story, fully animated.' },
