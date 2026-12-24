@@ -7,6 +7,7 @@ const PATH = {
   down: 'M6 9l6 6 6-6',
   soundOn: 'M4 9v6h4l5 4V5L8 9H4zM16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12',
   soundOff: 'M4 9v6h4l5 4V5L8 9H4zM17 9.5l5 5M22 9.5l-5 5',
+  full: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',
 }
 function Stroke({ d }) {
   return (
@@ -28,8 +29,10 @@ const motionAllowed = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: no-preference)').matches && !navigator.connection?.saveData
 
 // The video ads as a vertical feed in an iPhone: one ad fills the screen,
-// swipe (or scroll, or the arrows) for the next. The ad on screen plays muted
-// on its own; tap it to pause, use the speaker next to the phone for sound.
+// swipe (or scroll, or the arrows) for the next. The ad on screen plays with
+// sound. Browsers refuse sound before the visitor has touched the page, so
+// then it starts muted and the sound comes on at their first click or tap.
+// Tap the video to pause; the buttons beside the phone mute and go full screen.
 // Nothing sits on top of the video.
 // Videos only load when their slide is on screen or next to it.
 export function ReelsFeed({ ads }) {
@@ -37,7 +40,10 @@ export function ReelsFeed({ ads }) {
   const videoRefs = useRef([])
   const [active, setActive] = useState(0)
   const [inView, setInView] = useState(false)
-  const [muted, setMuted] = useState(true)
+  const [muted, setMuted] = useState(false)
+  // True while the browser is holding the sound back until the first tap.
+  const [soundBlocked, setSoundBlocked] = useState(false)
+  const silent = muted || soundBlocked
   const [paused, setPaused] = useState(false)
 
   // Which slide fills the phone.
@@ -73,14 +79,67 @@ export function ReelsFeed({ ads }) {
     videoRefs.current.forEach((video, i) => {
       if (!video) return
       if (i === active && inView && !paused) {
-        video.muted = muted
-        if (i === active && (motionAllowed() || !muted)) video.play().catch(() => setPaused(true))
+        video.muted = silent
+        if (motionAllowed() || !silent)
+          video.play().catch(err => {
+            if (err.name !== 'NotAllowedError' || video.muted) return setPaused(true)
+            // No sound allowed yet: play muted and wait for the first tap.
+            setSoundBlocked(true)
+            video.muted = true
+            if (motionAllowed()) video.play().catch(() => setPaused(true))
+            else setPaused(true)
+          })
       } else {
         video.pause()
         if (i !== active) video.currentTime = 0
       }
     })
-  }, [active, inView, paused, muted])
+  }, [active, inView, paused, silent])
+
+  // The first click, tap or key anywhere on the page turns the sound on.
+  // It is set on the playing video right inside the event, which is what
+  // Safari needs to allow it.
+  useEffect(() => {
+    if (!soundBlocked) return undefined
+    const unlock = e => {
+      if (e.target instanceof Element && e.target.closest('.reels-nav__btn--sound')) return
+      videoRefs.current.forEach(video => {
+        if (video && !video.paused) video.muted = false
+      })
+      setSoundBlocked(false)
+    }
+    const events = ['click', 'touchend', 'keydown']
+    events.forEach(type => document.addEventListener(type, unlock, true))
+    return () => events.forEach(type => document.removeEventListener(type, unlock, true))
+  }, [soundBlocked])
+
+  // Show the browser's own controls while a video is full screen.
+  useEffect(() => {
+    const onChange = () => videoRefs.current.forEach(video => video && (video.controls = document.fullscreenElement === video))
+    document.addEventListener('fullscreenchange', onChange)
+    return () => document.removeEventListener('fullscreenchange', onChange)
+  }, [])
+
+  const toggleSound = () => {
+    const video = videoRefs.current[active]
+    if (soundBlocked) {
+      if (video) video.muted = false
+      setSoundBlocked(false)
+      setMuted(false)
+    } else setMuted(m => !m)
+  }
+
+  const fullScreen = () => {
+    const video = videoRefs.current[active]
+    if (!video) return
+    video.muted = false
+    setSoundBlocked(false)
+    setMuted(false)
+    setPaused(false)
+    if (video.paused) video.play().catch(() => {})
+    if (video.requestFullscreen) video.requestFullscreen().catch(() => {})
+    else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen() // iPhone Safari
+  }
 
   const goTo = index => {
     const feed = feedRef.current
@@ -185,11 +244,14 @@ export function ReelsFeed({ ads }) {
         <button
           type="button"
           className="reels-nav__btn reels-nav__btn--sound"
-          onClick={() => setMuted(m => !m)}
-          aria-pressed={!muted}
-          aria-label={muted ? 'Turn sound on' : 'Turn sound off'}
+          onClick={toggleSound}
+          aria-pressed={!silent}
+          aria-label={silent ? 'Turn sound on' : 'Turn sound off'}
         >
-          <Stroke d={muted ? PATH.soundOff : PATH.soundOn} />
+          <Stroke d={silent ? PATH.soundOff : PATH.soundOn} />
+        </button>
+        <button type="button" className="reels-nav__btn" onClick={fullScreen} aria-label="Watch full screen">
+          <Stroke d={PATH.full} />
         </button>
       </div>
     </div>
