@@ -7,7 +7,6 @@ const PATH = {
   down: 'M6 9l6 6 6-6',
   soundOn: 'M4 9v6h4l5 4V5L8 9H4zM16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12',
   soundOff: 'M4 9v6h4l5 4V5L8 9H4zM17 9.5l5 5M22 9.5l-5 5',
-  full: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',
 }
 function Stroke({ d }) {
   return (
@@ -32,7 +31,7 @@ const motionAllowed = () =>
 // swipe (or scroll, or the arrows) for the next. The ad on screen plays with
 // sound. Browsers refuse sound before the visitor has touched the page, so
 // then it starts muted and the sound comes on at their first click or tap.
-// Tap the video to pause; the buttons beside the phone mute and go full screen.
+// Tap the video to pause; the speaker beside the phone mutes it.
 // Nothing sits on top of the video.
 // Videos only load when their slide is on screen or next to it.
 export function ReelsFeed({ ads }) {
@@ -44,6 +43,8 @@ export function ReelsFeed({ ads }) {
   // True while the browser is holding the sound back until the first tap.
   const [soundBlocked, setSoundBlocked] = useState(false)
   const silent = muted || soundBlocked
+  // Set for the rest of the tap that turned the sound on, so it doesn't also pause.
+  const justUnlocked = useRef(false)
   const [paused, setPaused] = useState(false)
 
   // Which slide fills the phone.
@@ -107,18 +108,13 @@ export function ReelsFeed({ ads }) {
         if (video && !video.paused) video.muted = false
       })
       setSoundBlocked(false)
+      justUnlocked.current = true
+      setTimeout(() => (justUnlocked.current = false), 0)
     }
     const events = ['click', 'touchend', 'keydown']
     events.forEach(type => document.addEventListener(type, unlock, true))
     return () => events.forEach(type => document.removeEventListener(type, unlock, true))
   }, [soundBlocked])
-
-  // Show the browser's own controls while a video is full screen.
-  useEffect(() => {
-    const onChange = () => videoRefs.current.forEach(video => video && (video.controls = document.fullscreenElement === video))
-    document.addEventListener('fullscreenchange', onChange)
-    return () => document.removeEventListener('fullscreenchange', onChange)
-  }, [])
 
   const toggleSound = () => {
     const video = videoRefs.current[active]
@@ -129,17 +125,7 @@ export function ReelsFeed({ ads }) {
     } else setMuted(m => !m)
   }
 
-  const fullScreen = () => {
-    const video = videoRefs.current[active]
-    if (!video) return
-    video.muted = false
-    setSoundBlocked(false)
-    setMuted(false)
-    setPaused(false)
-    if (video.paused) video.play().catch(() => {})
-    if (video.requestFullscreen) video.requestFullscreen().catch(() => {})
-    else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen() // iPhone Safari
-  }
+
 
   const goTo = index => {
     const feed = feedRef.current
@@ -148,7 +134,11 @@ export function ReelsFeed({ ads }) {
     feed.scrollTo({ top: clamped * feed.clientHeight, behavior: motionAllowed() ? 'smooth' : 'auto' })
   }
 
-  const togglePlay = () => setPaused(p => !p)
+  // While the sound is held back, a tap on the video only turns the sound
+  // on (the page-wide listener does that); it doesn't pause.
+  const togglePlay = () => {
+    if (!soundBlocked && !justUnlocked.current) setPaused(p => !p)
+  }
 
   return (
     <div className="reels-stage">
@@ -204,6 +194,12 @@ export function ReelsFeed({ ads }) {
                   onClick={togglePlay}
                   aria-label={paused && i === active ? `Play ${ad.title}` : `Pause ${ad.title}`}
                 >
+                  {soundBlocked && i === active && (
+                    <span className="reels-slide__sound" aria-hidden="true">
+                      <Stroke d={PATH.soundOn} />
+                      Tap for sound
+                    </span>
+                  )}
                   {paused && i === active && (
                     <span className="reels-slide__bigplay" aria-hidden="true">
                       <Icon name="play" strokeWidth={2.4} />
@@ -249,9 +245,6 @@ export function ReelsFeed({ ads }) {
           aria-label={silent ? 'Turn sound on' : 'Turn sound off'}
         >
           <Stroke d={silent ? PATH.soundOff : PATH.soundOn} />
-        </button>
-        <button type="button" className="reels-nav__btn" onClick={fullScreen} aria-label="Watch full screen">
-          <Stroke d={PATH.full} />
         </button>
       </div>
     </div>
