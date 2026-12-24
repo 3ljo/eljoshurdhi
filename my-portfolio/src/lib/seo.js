@@ -15,7 +15,7 @@ export const homeMeta = {
   // Under 155 characters, so Google shows it whole.
   description:
     'Websites, online stores, SEO, social media, video, paid ads, AI tools and branding for any business, anywhere. Book a free 15-min call.',
-  ogTitle: 'More customers, sales and bookings for your business',
+  ogTitle: 'Your competitor isn’t better. They just look better online.',
   ogDescription: 'Websites, social media, ads, video and AI tools for any business, local or online. Book a free 15-min call.',
 }
 
@@ -55,7 +55,7 @@ function shared(site) {
         'Digital marketing studio for any business, local or online: websites, online stores, SEO, social media, video, paid ads, AI tools and branding.',
       url: `${site}/`,
       logo: `${site}/icon-512.png`,
-      image: `${site}/og-image.jpg`,
+      image: `${site}/og-studio.jpg`,
       email: brand.email,
       founder: { '@id': person },
       areaServed: WORLDWIDE,
