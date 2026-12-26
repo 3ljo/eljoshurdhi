@@ -9,17 +9,26 @@ import { brand, web3formsKey } from './siteConfig'
 // The visitor can also send the same message on WhatsApp instead.
 // ---------------------------------------------------------------------------
 
+const EN = {
+  errName: 'Enter your name.',
+  errEmail: 'Enter your email.',
+  errEmailInvalid: 'Enter a valid email address.',
+  errBusiness: 'Pick your type of business.',
+  errMessage: 'Tell us a little about your business.',
+}
+
 // channel: 'email' or 'whatsapp'. Email is only required to send by email.
-export function validateLead(fields, channel = 'email') {
+// `t` holds the error messages in the page's language (src/i18n).
+export function validateLead(fields, channel = 'email', t = EN) {
   const errors = {}
-  if (!fields.name?.trim()) errors.name = 'Enter your name.'
+  if (!fields.name?.trim()) errors.name = t.errName
   if (!fields.email?.trim()) {
-    if (channel === 'email') errors.email = 'Enter your email.'
+    if (channel === 'email') errors.email = t.errEmail
   } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email.trim())) {
-    errors.email = 'Enter a valid email address.'
+    errors.email = t.errEmailInvalid
   }
-  if (!fields.business) errors.business = 'Pick your type of business.'
-  if (!fields.message?.trim()) errors.message = 'Tell us a little about your business.'
+  if (!fields.business) errors.business = t.errBusiness
+  if (!fields.message?.trim()) errors.message = t.errMessage
   return errors
 }
 

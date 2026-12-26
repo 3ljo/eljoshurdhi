@@ -1,9 +1,11 @@
 import { useContext, useEffect, useRef, useState } from 'react'
-import { navLinks } from '../lib/siteConfig'
+import { useContent } from '../i18n'
+import { homePath } from '../i18n/langs'
 import { focusSection } from '../lib/focusSection'
 import { ContactHref } from '../lib/contactHref'
 import BookCall from './BookCall'
 import { Icon } from './Icons'
+import LangSwitch from './LangSwitch'
 import Logo from './Logo'
 
 // The sticky header: the name on the left, sections and the one call to
@@ -12,6 +14,7 @@ import Logo from './Logo'
 export default function RunningHead() {
   const [open, setOpen] = useState(false)
   const contactHref = useContext(ContactHref)
+  const { lang, ui, navLinks } = useContent()
   const [scrolled, setScrolled] = useState(false)
   const openButton = useRef(null)
   const closeButton = useRef(null)
@@ -88,7 +91,7 @@ export default function RunningHead() {
     <>
       <header className="runhead" data-scrolled={scrolled}>
         <nav className="runhead__bar" aria-label="Main">
-          <a href="/" className="runhead__title" aria-label="Eljo Digitals, home">
+          <a href={homePath(lang)} className="runhead__title" aria-label={ui.homeLabel}>
             <Logo />
           </a>
 
@@ -99,7 +102,8 @@ export default function RunningHead() {
               </a>
             ))}
           </div>
-          <BookCall className="btn runhead__cta" arrow={false} />
+          <LangSwitch />
+          <BookCall className="btn runhead__cta" arrow={false} label={ui.ctaShort} />
 
           <button
             ref={openButton}
@@ -108,23 +112,23 @@ export default function RunningHead() {
             onClick={() => setOpen(true)}
             aria-expanded={open}
             aria-controls="contents"
-            aria-label="Menu"
+            aria-label={ui.menu}
           >
             <Icon name="menu" />
-            <span className="runhead__menu-label">Menu</span>
+            <span className="runhead__menu-label">{ui.menu}</span>
           </button>
         </nav>
       </header>
 
-      <div ref={panel} id="contents" className="contents" role="dialog" aria-modal="true" aria-label="Menu" data-open={open}>
+      <div ref={panel} id="contents" className="contents" role="dialog" aria-modal="true" aria-label={ui.menu} data-open={open}>
         <div className="contents__top">
-          <span className="label">Menu</span>
-          <button ref={closeButton} type="button" className="runhead__menu" onClick={() => setOpen(false)} aria-label="Close menu">
+          <span className="label">{ui.menu}</span>
+          <button ref={closeButton} type="button" className="runhead__menu" onClick={() => setOpen(false)} aria-label={ui.closeMenu}>
             <Icon name="close" />
           </button>
         </div>
         <ul className="contents__list">
-          {[...navLinks, { label: 'Contact', href: contactHref }].map(link => (
+          {[...navLinks, { label: ui.nav.contact, href: contactHref }].map(link => (
             <li key={link.href}>
               <a href={link.href} onClick={goTo}>
                 <span className="display">{link.label}</span>
@@ -133,6 +137,7 @@ export default function RunningHead() {
           ))}
         </ul>
         <div className="contents__foot">
+          <LangSwitch variant="list" />
           <BookCall className="btn btn-lg contents__cta" onClick={goTo} />
         </div>
       </div>

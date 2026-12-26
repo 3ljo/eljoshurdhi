@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { fmt, useContent } from '../i18n'
 import { Icon } from './Icons'
 
 // Small extra strokes for the feed's controls, in the same 24x24 style.
@@ -35,6 +36,7 @@ const motionAllowed = () =>
 // Nothing sits on top of the video.
 // Videos only load when their slide is on screen or next to it.
 export function ReelsFeed({ ads }) {
+  const { ui } = useContent()
   const feedRef = useRef(null)
   const videoRefs = useRef([])
   const [active, setActive] = useState(0)
@@ -162,12 +164,12 @@ export function ReelsFeed({ ads }) {
           tabIndex={0}
           role="region"
           aria-roledescription="video feed"
-          aria-label="Video ads. Scroll or swipe up for the next one."
+          aria-label={ui.reelsFeed}
         >
           {ads.map((ad, i) => {
             const near = Math.abs(i - active) <= 1
             return (
-              <article key={ad.slug} className="reels-slide" data-index={i} aria-label={`${i + 1} of ${ads.length}: ${ad.title}`}>
+              <article key={ad.slug} className="reels-slide" data-index={i} aria-label={fmt(ui.reelsOf, { n: i + 1, total: ads.length, title: ad.title })}>
                 <img
                   className="reels-slide__poster"
                   src={`/media/reels/${ad.slug}.jpg`}
@@ -186,18 +188,18 @@ export function ReelsFeed({ ads }) {
                   loop
                   muted
                   preload={i === active ? 'auto' : 'none'}
-                  aria-label={`“${ad.title}”, 30-second video ad for Eljo Shurdhi’s studio`}
+                  aria-label={fmt(ui.reelsVideo, { title: ad.title })}
                 />
                 <button
                   type="button"
                   className="reels-slide__tap"
                   onClick={togglePlay}
-                  aria-label={paused && i === active ? `Play ${ad.title}` : `Pause ${ad.title}`}
+                  aria-label={fmt(paused && i === active ? ui.reelsPlay : ui.reelsPause, { title: ad.title })}
                 >
                   {soundBlocked && i === active && (
                     <span className="reels-slide__sound" aria-hidden="true">
                       <Stroke d={PATH.soundOn} />
-                      Tap for sound
+                      {ui.tapForSound}
                     </span>
                   )}
                   {paused && i === active && (
@@ -221,7 +223,7 @@ export function ReelsFeed({ ads }) {
           className="reels-nav__btn"
           onClick={() => goTo(active - 1)}
           disabled={active === 0}
-          aria-label="Previous video"
+          aria-label={ui.reelsPrev}
         >
           <Stroke d={PATH.up} />
         </button>
@@ -233,7 +235,7 @@ export function ReelsFeed({ ads }) {
           className="reels-nav__btn"
           onClick={() => goTo(active + 1)}
           disabled={active === ads.length - 1}
-          aria-label="Next video"
+          aria-label={ui.reelsNext}
         >
           <Stroke d={PATH.down} />
         </button>
@@ -242,7 +244,7 @@ export function ReelsFeed({ ads }) {
           className="reels-nav__btn reels-nav__btn--sound"
           onClick={toggleSound}
           aria-pressed={!silent}
-          aria-label={silent ? 'Turn sound on' : 'Turn sound off'}
+          aria-label={silent ? ui.soundOn : ui.soundOff}
         >
           <Stroke d={silent ? PATH.soundOff : PATH.soundOn} />
         </button>

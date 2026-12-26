@@ -6,6 +6,8 @@
 //
 // Used at build time by scripts/prerender.mjs, with SITE_URL passed in.
 // ---------------------------------------------------------------------------
+import { contentFor } from '../i18n'
+import { LANGS } from '../i18n/langs'
 import { allLandingPages, landingBySlug, landingPages } from './landingPages'
 import { about, brand, calendarUrl, clientTypes, faqs, packages, primaryCta, services, socials } from './siteConfig'
 
@@ -19,9 +21,18 @@ export const homeMeta = {
   ogDescription: 'Websites, social media, ads, video and AI tools for any business, local or online. Book a free 15-min call.',
 }
 
-// Every indexable page: '/' plus one per landing page.
+// The home page in every other language: /sq, /it, /de, /fr, /es.
+export const langHomes = LANGS.filter(l => l.code !== 'en').map(l => ({
+  id: 'home',
+  lang: l.code,
+  path: l.path,
+  ...contentFor(l.code).meta,
+}))
+
+// Every indexable page: '/', its translations, and one per landing page.
 export const pages = [
-  { id: 'home', ...homeMeta },
+  { id: 'home', lang: 'en', ...homeMeta },
+  ...langHomes,
   ...allLandingPages.map(p => ({
     id: p.slug,
     path: `/${p.slug}`,
@@ -116,11 +127,13 @@ function shared(site) {
   ]
 }
 
-export function jsonLd(pageId, site) {
+export function jsonLd(pageId, site, lang = 'en') {
   const graph = shared(site)
   const landing = landingBySlug[pageId]
   if (!landing) {
-    graph.push({ '@type': 'FAQPage', '@id': `${site}/#faq`, url: `${site}/`, mainEntity: qa(faqs) })
+    // The FAQ in the page's own language, so it matches what people read.
+    const url = lang === 'en' ? `${site}/` : `${site}/${lang}`
+    graph.push({ '@type': 'FAQPage', '@id': `${url}#faq`, url, inLanguage: lang, mainEntity: qa(contentFor(lang).faqs) })
   } else {
     const url = `${site}/${landing.slug}`
     const pkg = packages.find(p => p.slug === landing.package)

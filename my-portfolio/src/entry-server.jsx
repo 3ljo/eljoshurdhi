@@ -4,10 +4,10 @@ import App from './App.jsx'
 import { studioSrcSet } from './lib/media'
 
 // Used only at build time by scripts/prerender.mjs.
-export function render(page) {
+export function render(page, lang = 'en') {
   return renderToString(
     <StrictMode>
-      <App page={page} />
+      <App page={page} lang={lang} />
     </StrictMode>,
   )
 }

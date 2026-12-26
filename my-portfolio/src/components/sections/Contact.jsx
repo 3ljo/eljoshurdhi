@@ -1,7 +1,8 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { sendLeadOnWhatsApp, submitLead, validateLead } from '../../lib/leadForm'
-import { brand, businessTypes, calendarUrl, packageOptions, socials } from '../../lib/siteConfig'
+import { contentFor, useContent } from '../../i18n'
+import { brand, calendarUrl, socials } from '../../lib/siteConfig'
 import { BrandIcon, Icon } from '../Icons'
 import { studioSrcSet } from '../../lib/media'
 
@@ -54,6 +55,7 @@ function ChoiceField({ legend, name, options, value, onChange, error }) {
 const empty = { name: '', email: '', phone: '', business: '', package: '', message: '', botcheck: false }
 
 function ContactForm() {
+  const { lang, ui, businessTypes, packageOptions } = useContent()
   const formRef = useRef(null)
   const [status, setStatus] = useState('idle') // idle | sending | sent | error
   const [errors, setErrors] = useState({})
@@ -76,22 +78,24 @@ function ContactForm() {
     e.preventDefault()
     // Which button sent it: Enter in a field counts as the first one, email.
     const channel = e.nativeEvent?.submitter?.value === 'whatsapp' ? 'whatsapp' : 'email'
-    const validationErrors = validateLead(fields, channel)
+    const validationErrors = validateLead(fields, channel, ui)
     flushSync(() => setErrors(validationErrors))
     const firstInvalid = Object.keys(fields).find(key => validationErrors[key])
     if (firstInvalid) {
       formRef.current?.querySelector(`[name="${firstInvalid}"]`)?.focus()
       return
     }
-    const packageLabel = packageOptions.find(o => o.value === fields.package)?.label
+    // Eljo reads the lead in English, whatever language the page is in.
+    const packageLabel = contentFor('en').packageOptions.find(o => o.value === fields.package)?.label
+    const leadFields = lang === 'en' ? fields : { ...fields, message: `[${lang.toUpperCase()}] ${fields.message}` }
     if (channel === 'whatsapp') {
-      sendLeadOnWhatsApp(fields, { packageLabel })
+      sendLeadOnWhatsApp(leadFields, { packageLabel })
       setStatus('idle')
       return
     }
     setStatus('sending')
     try {
-      const result = await submitLead(fields, { packageLabel })
+      const result = await submitLead(leadFields, { packageLabel })
       // Handing off to the email app needs no message on the page.
       setStatus(result === 'handed-off' ? 'idle' : result)
       if (result === 'sent') setFields(empty)
@@ -103,12 +107,11 @@ function ContactForm() {
   if (status === 'sent') {
     return (
       <div className="reply__form" role="status">
-        <h3 className="display d-md">Thanks. Your message is in.</h3>
+        <h3 className="display d-md">{ui.sentTitle}</h3>
         <p style={{ marginTop: '0.75rem', fontWeight: 700 }}>
-          We’ll reply by email to set up your free call. Anything urgent?{' '}
-          <a href={`mailto:${brand.email}`}>Email me</a> or{' '}
+          {ui.sentText} <a href={`mailto:${brand.email}`}>{ui.emailMe}</a> {ui.or}{' '}
           <a href={brand.whatsapp} target="_blank" rel="noopener noreferrer">
-            message me on WhatsApp
+            {ui.whatsappMe}
           </a>
           .
         </p>
@@ -119,14 +122,14 @@ function ContactForm() {
   return (
     <form ref={formRef} onSubmit={handleSubmit} noValidate className="reply__form" aria-labelledby="form-title">
       <h3 id="form-title" className="display d-md">
-        Send a message
+        {ui.formTitle}
       </h3>
-      <p style={{ marginTop: '0.5rem', fontWeight: 700, maxWidth: '48ch' }}>Takes a minute. Send it by email or WhatsApp and we’ll set up your free call.</p>
+      <p style={{ marginTop: '0.5rem', fontWeight: 700, maxWidth: '48ch' }}>{ui.formIntro}</p>
       <div className="form-grid">
         <div className="form-row">
-          <TextField label="Name" name="name" autoComplete="name" value={fields.name} onChange={update('name')} error={errors.name} />
+          <TextField label={ui.fieldName} name="name" autoComplete="name" value={fields.name} onChange={update('name')} error={errors.name} />
           <TextField
-            label="Email"
+            label={ui.fieldEmail}
             name="email"
             type="email"
             autoComplete="email"
@@ -137,22 +140,22 @@ function ContactForm() {
             error={errors.email}
           />
         </div>
-        <TextField label="Phone (optional)" name="phone" type="tel" autoComplete="tel" value={fields.phone} onChange={update('phone')} />
+        <TextField label={ui.fieldPhone} name="phone" type="tel" autoComplete="tel" value={fields.phone} onChange={update('phone')} />
         <ChoiceField
-          legend="Your business"
+          legend={ui.fieldBusiness}
           name="business"
-          options={businessTypes.map(t => ({ value: t, label: t }))}
+          options={businessTypes}
           value={fields.business}
           onChange={update('business')}
           error={errors.business}
         />
-        <ChoiceField legend="Package (optional)" name="package" options={packageOptions} value={fields.package} onChange={update('package')} />
+        <ChoiceField legend={ui.fieldPackage} name="package" options={packageOptions} value={fields.package} onChange={update('package')} />
         <TextField
-          label="What do you want more of?"
+          label={ui.fieldMessage}
           name="message"
           multiline
           rows={4}
-          placeholder="For example: more bookings on weekdays, more online sales, a site for our launch."
+          placeholder={ui.fieldMessageHint}
           value={fields.message}
           onChange={update('message')}
           error={errors.message}
@@ -164,21 +167,21 @@ function ContactForm() {
       <div className="send-choice">
         <button type="submit" name="channel" value="email" className="btn btn-lg" disabled={status === 'sending'}>
           <Icon name="mail" />
-          {status === 'sending' ? 'Sending…' : 'Send by email'}
+          {status === 'sending' ? ui.sending : ui.sendEmail}
         </button>
         <button type="submit" name="channel" value="whatsapp" className="btn btn-lg btn-whatsapp" disabled={status === 'sending'}>
           <BrandIcon name="whatsapp" />
-          Send on WhatsApp
+          {ui.sendWhatsapp}
         </button>
       </div>
       <p className="form-status" aria-live="polite">
         {status === 'error' && (
           <>
-            Sorry, that didn’t go through. Please <a href={`mailto:${brand.email}`}>email me</a> or{' '}
+            {ui.errorText} <a href={`mailto:${brand.email}`}>{ui.emailMe}</a> {ui.or}{' '}
             <a href={brand.whatsapp} target="_blank" rel="noopener noreferrer">
-              message us on WhatsApp
+              {ui.whatsappMe}
             </a>
-            . Your details are still here.
+            . {ui.errorKept}
           </>
         )}
       </p>
@@ -187,6 +190,7 @@ function ContactForm() {
 }
 
 export default function Contact() {
+  const { ui } = useContent()
   return (
     <section id="contact" className="reply" aria-labelledby="contact-title">
       <div className="reply__side on-ink">
@@ -195,27 +199,27 @@ export default function Contact() {
           src="/media/studio/phone-960.webp"
           srcSet={studioSrcSet('phone')}
           sizes="(min-width: 1024px) 40vw, 100vw"
-          alt="Eljo holding up a phone with a START message on Instagram"
+          alt={ui.contactPhotoAlt}
           width="1520"
           height="2688"
           loading="lazy"
           decoding="async"
         />
         <div className="reply__copy">
-          <p className="eyebrow">Contact</p>
+          <p className="eyebrow">{ui.contactEyebrow}</p>
           <h2 id="contact-title" className="display d-xl">
-            Book a free 15-min call
+            {ui.contactTitle}
           </h2>
-          <p className="lead">Tell us about your business. We’ll tell you honestly what would bring you more customers. No pressure, no obligation.</p>
+          <p className="lead">{ui.contactLead}</p>
           {calendarUrl && (
             <a href={calendarUrl} target="_blank" rel="noopener noreferrer" className="btn btn-light btn-lg" style={{ alignSelf: 'start' }}>
-              Pick a time
-              <span className="sr-only"> (opens in a new tab)</span>
+              {ui.pickTime}
+              <span className="sr-only">{ui.newTab}</span>
               <Icon name="arrowUpRight" className="btn-arrow" />
             </a>
           )}
           <div>
-            <p className="label">Or reach me directly</p>
+            <p className="label">{ui.reachDirect}</p>
             <ul className="contact-icons">
               <li>
                 <a href={`mailto:${brand.email}`} aria-label="Email" title="Email">

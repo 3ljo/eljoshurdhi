@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react'
-import { clientTypes, faqs, packages, processSteps, services, testimonials, videoAds, work } from '../../lib/siteConfig'
+import { fmt, useContent } from '../../i18n'
+import { sectionHref } from '../../i18n/langs'
+import { testimonials } from '../../lib/siteConfig'
 import { studioSrcSet } from '../../lib/media'
 import { Browser } from '../Browser'
 import { SectionCta } from '../BookCall'
@@ -26,6 +28,7 @@ function Head({ id, eyebrow, title, lead }) {
 // Who we work with: one straight black band that slides past on its own.
 // The second copy only makes the loop seamless, so screen readers skip it.
 export function BusinessesIHelp() {
+  const { ui, clientTypes } = useContent()
   const item = (type, hidden) => (
     <li key={type.title + (hidden ? '-copy' : '')} className="band__item" aria-hidden={hidden || undefined}>
       <span>{type.title}</span>
@@ -35,7 +38,7 @@ export function BusinessesIHelp() {
   return (
     <section id="who" className="band" aria-labelledby="who-title">
       <h2 id="who-title" className="sr-only">
-        Businesses we help
+        {ui.bandTitle}
       </h2>
       <ul className="band__track">
         {clientTypes.map(type => item(type, false))}
@@ -47,14 +50,15 @@ export function BusinessesIHelp() {
 
 const SERVICE_SIZES = '(min-width: 1100px) 22vw, (min-width: 640px) 45vw, 100vw'
 export function Services() {
+  const { ui, services } = useContent()
   return (
     <section id="services" className="sec sec--bone" aria-labelledby="services-title">
       <div className="wrap">
         <Head
           id="services-title"
-          eyebrow="What we do"
-          title="Everything that brings you customers"
-          lead="Everything a business needs to be found, chosen and paid online. Pick one service or put several together."
+          eyebrow={ui.servicesEyebrow}
+          title={ui.servicesTitle}
+          lead={ui.servicesLead}
         />
         <ol className="cards">
           {services.map((item, i) => (
@@ -88,26 +92,25 @@ export function Services() {
             </li>
           ))}
         </ol>
-        <SectionCta text="Not sure what you need? We’ll work it out on the call." />
+        <SectionCta text={ui.servicesCta} />
       </div>
     </section>
   )
 }
 
 export function VideoAds() {
+  const { ui, videoAds } = useContent()
   return (
     <section id="video-ads" className="sec sec--ink on-ink" aria-labelledby="reels-title">
       <div className="wrap reels-layout">
         <div className="reels-intro">
-          <p className="eyebrow">Video ads</p>
+          <p className="eyebrow">{ui.videoEyebrow}</p>
           <h2 id="reels-title" className="display d-xl">
-            Ads that stop the scroll
+            {ui.videoTitle}
           </h2>
-          <p className="lead">
-            30-second ads for Instagram, TikTok and Facebook. I made these to advertise my own studio. Yours would show your business.
-          </p>
-          <p className="reels-hint">Swipe up on the phone, or use the arrows, to watch the next one.</p>
-          <SectionCta text="Want one like this for your business?" tone="light" />
+          <p className="lead">{ui.videoLead}</p>
+          <p className="reels-hint">{ui.videoHint}</p>
+          <SectionCta text={ui.videoCta} tone="light" />
         </div>
         <ReelsFeed ads={videoAds} />
       </div>
@@ -201,12 +204,13 @@ function useEndlessScroll(ref) {
 }
 
 function WorkItem({ item, copy }) {
+  const { ui } = useContent()
   return (
     <li className="work__item" aria-hidden={copy || undefined}>
       <Browser
         url={item.href.split('?')[0]}
         shot={item.shot}
-        alt={copy ? '' : `Screenshot of the ${item.title.toLowerCase()} ${item.kind === 'concept' ? 'concept' : 'site'}`}
+        alt={copy ? '' : fmt(ui.workShotAlt, { title: item.title })}
         sizes="(min-width: 1100px) 30vw, (min-width: 700px) 45vw, 85vw"
       />
       <div className="work__body">
@@ -222,8 +226,8 @@ function WorkItem({ item, copy }) {
           className="text-link"
           tabIndex={copy ? -1 : undefined}
         >
-          Open the live site
-          <span className="sr-only">: {item.title}, opens in a new tab</span>
+          {ui.workOpen}
+          <span className="sr-only">{fmt(ui.workOpenSr, { title: item.title })}</span>
           <Icon name="arrowUpRight" />
         </a>
       </div>
@@ -232,6 +236,7 @@ function WorkItem({ item, copy }) {
 }
 
 export function Work() {
+  const { ui, work } = useContent()
   const row = useRef(null)
   useEndlessScroll(row)
   return (
@@ -239,12 +244,12 @@ export function Work() {
       <div className="wrap">
         <Head
           id="work-title"
-          eyebrow="Work"
-          title="Websites I’ve built"
-          lead="Concepts are built on licensed templates to show what your site could look like. Nothing here is a client project."
+          eyebrow={ui.workEyebrow}
+          title={ui.workTitle}
+          lead={ui.workLead}
         />
         <p className="work__swipe" aria-hidden="true">
-          {work.length} sites · hover or tap to stop
+          {fmt(ui.workSwipe, { n: work.length })}
           <Icon name="arrowRight" />
         </p>
         <ul className="work" ref={row}>
@@ -261,6 +266,7 @@ export function Work() {
 }
 
 export function HowItWorks() {
+  const { ui, processSteps } = useContent()
   return (
     <section id="how-it-works" className="sec sec--studio" aria-labelledby="how-title">
       <div className="wrap how">
@@ -269,7 +275,7 @@ export function HowItWorks() {
             src="/media/studio/think-960.webp"
             srcSet={studioSrcSet('think')}
             sizes="(min-width: 960px) 36vw, 100vw"
-            alt="Eljo in the leather chair, thinking"
+            alt={ui.howPhotoAlt}
             width="1520"
             height="2688"
             loading="lazy"
@@ -277,9 +283,9 @@ export function HowItWorks() {
           />
         </figure>
         <div>
-          <p className="eyebrow">How it works</p>
+          <p className="eyebrow">{ui.howEyebrow}</p>
           <h2 id="how-title" className="display d-xl">
-            Three steps. No guesswork.
+            {ui.howTitle}
           </h2>
           <ol className="steps">
             {processSteps.map((step, i) => (
@@ -294,7 +300,7 @@ export function HowItWorks() {
               </li>
             ))}
           </ol>
-          <SectionCta text="Step one takes 15 minutes." />
+          <SectionCta text={ui.howCta} />
         </div>
       </div>
     </section>
@@ -305,14 +311,16 @@ export function HowItWorks() {
 const choosePackage = slug => () => window.dispatchEvent(new CustomEvent('choose-package', { detail: slug }))
 
 export function Packages() {
+  const { lang, ui, packages } = useContent()
+  const contact = sectionHref(lang, 'contact')
   return (
     <section id="packages" className="sec sec--bone" aria-labelledby="packages-title">
       <div className="wrap">
         <Head
           id="packages-title"
-          eyebrow="Packages"
-          title="Website packages"
-          lead="Pick where your business is today. We agree the price on a free call and fix it in writing before any work starts."
+          eyebrow={ui.packagesEyebrow}
+          title={ui.packagesTitle}
+          lead={ui.packagesLead}
         />
         <ul className="packages">
           {packages.map(pkg => (
@@ -320,7 +328,7 @@ export function Packages() {
               <Picture name={pkg.image.name} alt={pkg.image.alt} sizes="(min-width: 960px) 30vw, 100vw" className="package__photo" />
               <div className="package__head">
                 <h3 className="display package__name">{pkg.name}</h3>
-                {pkg.recommended && <span className="tag">Recommended</span>}
+                {pkg.recommended && <span className="tag">{ui.recommended}</span>}
               </div>
               <p className="package__for">{pkg.forWho}</p>
               <ul className="ticks">
@@ -331,17 +339,17 @@ export function Packages() {
                   </li>
                 ))}
               </ul>
-              <a href="/#contact" onClick={choosePackage(pkg.slug)} className={`btn package__btn ${pkg.recommended ? 'btn-light' : ''}`}>
-                Ask about {pkg.name}
+              <a href={contact} onClick={choosePackage(pkg.slug)} className={`btn package__btn ${pkg.recommended ? 'btn-light' : ''}`}>
+                {fmt(ui.askAbout, { name: pkg.name })}
                 <Icon name="arrowRight" className="btn-arrow" />
               </a>
             </li>
           ))}
         </ul>
         <div className="quote">
-          <p>Need social media, ads, video or AI tools? Ask for a custom quote.</p>
-          <a href="/#contact" onClick={choosePackage('custom')} className="btn btn-lg btn-line">
-            Ask for a custom quote
+          <p>{ui.quoteText}</p>
+          <a href={contact} onClick={choosePackage('custom')} className="btn btn-lg btn-line">
+            {ui.quoteBtn}
             <Icon name="arrowRight" className="btn-arrow" />
           </a>
         </div>
@@ -374,16 +382,20 @@ export function Testimonials() {
   )
 }
 
-export function Faq({ items = faqs, title = 'Questions, answered', id = 'faq' }) {
+export function Faq({ items, title, id = 'faq' }) {
+  const c = useContent()
+  const ui = c.ui
+  items ??= c.faqs
+  title ??= ui.faqTitle
   return (
     <section id={id} className="sec sec--sand" aria-labelledby={`${id}-title`}>
       <div className="wrap faq-layout">
         <div className="faq-layout__head">
-          <p className="eyebrow">FAQ</p>
+          <p className="eyebrow">{ui.faqEyebrow}</p>
           <h2 id={`${id}-title`} className="display d-xl">
             {title}
           </h2>
-          <p className="lead">Straight answers. Anything else, ask on the call.</p>
+          <p className="lead">{ui.faqLead}</p>
         </div>
         <div className="faq">
           {items.map(item => (

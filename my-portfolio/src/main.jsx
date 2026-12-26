@@ -8,6 +8,7 @@ import '@fontsource/mulish/800.css'
 import '@fontsource/mulish/900.css'
 import './index.css'
 import App from './App.jsx'
+import { langFromPath } from './i18n/langs'
 
 // The hero animates only when scripts run; without JS everything is simply there.
 document.documentElement.classList.add('js-motion')
@@ -15,7 +16,7 @@ document.documentElement.classList.add('js-motion')
 const root = document.getElementById('root')
 const app = (
   <StrictMode>
-    <App page={root.dataset.page} />
+    <App page={root.dataset.page} lang={root.dataset.lang || langFromPath(window.location.pathname)} />
   </StrictMode>
 )
 
